@@ -1,0 +1,801 @@
+exercise,file,y_true,y_pred,prob_correct,prob_incorrect
+Standing Active Straight Leg Raise,m06_s08_e02_positions_inc_AUG.txt,1,0,0.7793214,0.22067866
+Rotary Stability,m08_s07_e03_positions_inc_AUG.txt,1,0,0.98119557,0.018804371
+Shoulder Mobility,m09_s01_e08_positions.txt,0,0,0.8084875,0.19151257
+Side Lunge,m04_s10_e01_positions_inc_AUG.txt,1,1,0.0016665251,0.9983335
+Side Lunge,m04_s06_e04_positions_inc_AUG.txt,1,1,0.0016169377,0.99838305
+Deep Squat,m01_s08_e05_positions_inc.txt,1,1,0.025809908,0.9741901
+Shoulder Abduction,m10_s08_e09_positions.txt,0,0,0.88985187,0.11014811
+Shoulder Abduction,m10_s09_e06_positions_inc.txt,1,0,0.87832993,0.121670075
+Shoulder Mobility,m09_s04_e06_positions_AUG.txt,0,0,0.88226175,0.117738254
+Rotary Stability,m08_s05_e07_positions_inc.txt,1,1,0.0019334347,0.9980666
+Shoulder Mobility,m09_s04_e03_positions.txt,0,0,0.8856656,0.114334464
+Shoulder Abduction,m10_s02_e01_positions_AUG.txt,0,0,0.79302156,0.20697848
+Side Lunge,m04_s10_e09_positions.txt,0,0,0.99941576,0.00058430457
+Trunk Stability Push-up,m07_s06_e04_positions.txt,0,0,0.7613681,0.23863193
+Shoulder Mobility,m09_s08_e02_positions_AUG.txt,0,0,0.90075105,0.09924901
+Rotary Stability,m08_s05_e01_positions_inc_AUG.txt,1,1,0.05961856,0.94038147
+Sit to Stand,m05_s03_e06_positions_inc_AUG.txt,1,1,2.374884e-06,0.9999976
+Inline Lunge,m03_s08_e06_positions.txt,0,0,0.915269,0.084731
+Side Lunge,m04_s06_e01_positions_inc.txt,1,1,0.033404022,0.96659595
+Sit to Stand,m05_s09_e10_positions_AUG.txt,0,0,0.99390334,0.006096579
+Rotary Stability,m08_s10_e08_positions_AUG.txt,0,0,0.99298894,0.007010978
+Standing Active Straight Leg Raise,m06_s07_e06_positions_inc.txt,1,1,0.0026614154,0.9973386
+Rotary Stability,m08_s09_e08_positions_AUG.txt,0,0,0.86800724,0.13199271
+Hurdle Step,m02_s06_e09_positions_AUG.txt,0,0,0.99361706,0.006383005
+Standing Active Straight Leg Raise,m06_s02_e01_positions_inc.txt,1,1,0.40492564,0.59507436
+Trunk Stability Push-up,m07_s02_e08_positions_AUG.txt,0,0,0.760608,0.23939198
+Trunk Stability Push-up,m07_s08_e09_positions_inc.txt,1,1,0.0039442154,0.99605584
+Shoulder Abduction,m10_s07_e05_positions_AUG.txt,0,0,0.94314057,0.0568594
+Shoulder Mobility,m09_s01_e09_positions.txt,0,0,0.80542016,0.19457984
+Hurdle Step,m02_s03_e01_positions_inc_AUG.txt,1,1,0.012141405,0.98785865
+Trunk Stability Push-up,m07_s05_e10_positions_AUG.txt,0,1,0.13078189,0.86921805
+Side Lunge,m04_s02_e03_positions_inc_AUG.txt,1,1,0.0014463542,0.9985537
+Shoulder Abduction,m10_s03_e02_positions_inc_AUG.txt,1,0,0.5699435,0.4300566
+Side Lunge,m04_s08_e05_positions_inc_AUG.txt,1,0,0.8812433,0.11875665
+Shoulder Abduction,m10_s10_e04_positions_inc.txt,1,1,0.12806453,0.8719355
+Deep Squat,m01_s09_e04_positions.txt,0,0,0.9978861,0.0021138377
+Rotary Stability,m08_s04_e05_positions_inc.txt,1,1,0.12953106,0.8704689
+Side Lunge,m04_s07_e04_positions_AUG.txt,0,0,0.99902916,0.0009708206
+Shoulder Abduction,m10_s06_e09_positions_inc.txt,1,1,0.07513395,0.924866
+Shoulder Mobility,m09_s07_e06_positions_inc.txt,1,1,0.016775656,0.9832244
+Shoulder Mobility,m09_s08_e09_positions_inc.txt,1,1,0.029555067,0.97044486
+Trunk Stability Push-up,m07_s09_e08_positions_inc.txt,1,1,0.29362822,0.7063718
+Rotary Stability,m08_s03_e02_positions.txt,0,0,0.9989479,0.0010520899
+Shoulder Mobility,m09_s07_e05_positions_AUG.txt,0,0,0.7553602,0.24463981
+Rotary Stability,m08_s08_e05_positions_AUG.txt,0,1,0.12993346,0.8700665
+Deep Squat,m01_s03_e06_positions_inc.txt,1,1,2.349997e-07,0.99999976
+Side Lunge,m04_s04_e08_positions_AUG.txt,0,0,0.9795807,0.020419307
+Shoulder Mobility,m09_s03_e09_positions.txt,0,0,0.7269254,0.27307472
+Rotary Stability,m08_s08_e06_positions_AUG.txt,0,0,0.97801983,0.021980157
+Shoulder Mobility,m09_s09_e04_positions_inc_AUG.txt,1,1,0.14387295,0.8561271
+Standing Active Straight Leg Raise,m06_s09_e06_positions.txt,0,0,0.82905054,0.1709494
+Shoulder Mobility,m09_s06_e07_positions_inc.txt,1,0,0.56768495,0.43231502
+Side Lunge,m04_s08_e02_positions_inc_AUG.txt,1,1,0.0009838707,0.99901617
+Standing Active Straight Leg Raise,m06_s03_e09_positions_inc.txt,1,1,0.024406593,0.97559345
+Inline Lunge,m03_s04_e04_positions.txt,0,0,0.560841,0.43915895
+Hurdle Step,m02_s04_e02_positions_inc.txt,1,1,0.0015341304,0.9984659
+Shoulder Abduction,m10_s03_e01_positions.txt,0,1,0.47916782,0.52083224
+Shoulder Abduction,m10_s04_e06_positions_AUG.txt,0,0,0.7432682,0.25673187
+Shoulder Mobility,m09_s05_e02_positions_inc_AUG.txt,1,1,0.34880263,0.6511973
+Standing Active Straight Leg Raise,m06_s07_e02_positions.txt,0,0,0.9872772,0.012722755
+Rotary Stability,m08_s05_e10_positions_AUG.txt,0,0,0.52609146,0.4739085
+Standing Active Straight Leg Raise,m06_s06_e01_positions.txt,0,0,0.8063322,0.19366787
+Deep Squat,m01_s01_e05_positions_inc_AUG.txt,1,1,2.554433e-06,0.9999975
+Shoulder Mobility,m09_s05_e04_positions.txt,0,0,0.63333845,0.36666152
+Rotary Stability,m08_s09_e02_positions_AUG.txt,0,0,0.8864893,0.11351072
+Standing Active Straight Leg Raise,m06_s08_e07_positions_AUG.txt,0,0,0.9941743,0.0058256574
+Sit to Stand,m05_s02_e09_positions_AUG.txt,0,0,0.61567324,0.38432682
+Sit to Stand,m05_s01_e06_positions.txt,0,0,0.99772197,0.0022780618
+Trunk Stability Push-up,m07_s02_e09_positions_inc_AUG.txt,1,0,0.6220128,0.37798712
+Standing Active Straight Leg Raise,m06_s04_e06_positions_inc_AUG.txt,1,1,0.048299845,0.95170015
+Rotary Stability,m08_s05_e10_positions.txt,0,0,0.52888113,0.4711189
+Hurdle Step,m02_s05_e08_positions_AUG.txt,0,0,0.98581344,0.014186502
+Shoulder Mobility,m09_s07_e04_positions.txt,0,0,0.91355747,0.08644255
+Shoulder Mobility,m09_s09_e10_positions_inc_AUG.txt,1,0,0.6846091,0.31539088
+Trunk Stability Push-up,m07_s02_e08_positions_inc_AUG.txt,1,0,0.87517625,0.1248238
+Standing Active Straight Leg Raise,m06_s06_e02_positions.txt,0,0,0.77711046,0.22288959
+Deep Squat,m01_s08_e03_positions_inc_AUG.txt,1,1,0.0012473833,0.9987526
+Hurdle Step,m02_s04_e10_positions_AUG.txt,0,1,0.1450677,0.8549323
+Rotary Stability,m08_s08_e05_positions.txt,0,1,0.103147104,0.8968529
+Inline Lunge,m03_s09_e09_positions_AUG.txt,0,0,0.998841,0.0011590857
+Deep Squat,m01_s10_e09_positions_inc_AUG.txt,1,1,0.0012591539,0.99874085
+Shoulder Abduction,m10_s03_e06_positions_inc.txt,1,1,0.002433264,0.9975668
+Inline Lunge,m03_s06_e05_positions_AUG.txt,0,0,0.9978422,0.0021578039
+Shoulder Mobility,m09_s08_e10_positions.txt,0,0,0.90940803,0.090591915
+Sit to Stand,m05_s09_e09_positions_inc_AUG.txt,1,1,1.2545879e-06,0.9999987
+Inline Lunge,m03_s05_e05_positions.txt,0,0,0.995408,0.0045919535
+Sit to Stand,m05_s10_e09_positions_AUG.txt,0,0,0.9591804,0.04081958
+Deep Squat,m01_s06_e03_positions_inc_AUG.txt,1,1,0.1061663,0.8938337
+Deep Squat,m01_s08_e06_positions_inc_AUG.txt,1,1,0.059231,0.940769
+Shoulder Abduction,m10_s09_e02_positions_inc_AUG.txt,1,1,0.034940567,0.9650594
+Side Lunge,m04_s10_e06_positions_inc.txt,1,1,0.00019120713,0.99980885
+Inline Lunge,m03_s08_e09_positions.txt,0,0,0.997334,0.0026660126
+Rotary Stability,m08_s05_e02_positions_AUG.txt,0,1,0.19568747,0.8043125
+Deep Squat,m01_s05_e04_positions_AUG.txt,0,0,0.9941555,0.005844445
+Shoulder Mobility,m09_s07_e09_positions.txt,0,1,0.24549061,0.7545094
+Standing Active Straight Leg Raise,m06_s09_e10_positions_inc_AUG.txt,1,1,0.015908834,0.9840912
+Side Lunge,m04_s04_e03_positions_inc.txt,1,1,0.045045495,0.9549545
+Side Lunge,m04_s01_e04_positions_AUG.txt,0,0,0.99322504,0.0067749624
+Inline Lunge,m03_s06_e02_positions.txt,0,0,0.98424155,0.015758494
+Sit to Stand,m05_s06_e07_positions_AUG.txt,0,0,0.99920326,0.000796785
+Deep Squat,m01_s04_e03_positions.txt,0,0,0.9948402,0.0051597413
+Shoulder Mobility,m09_s02_e04_positions_inc.txt,1,0,0.60342544,0.39657456
+Standing Active Straight Leg Raise,m06_s10_e01_positions_inc.txt,1,1,0.0064162263,0.99358374
+Shoulder Abduction,m10_s05_e04_positions_inc.txt,1,1,0.0027444437,0.9972556
+Sit to Stand,m05_s04_e07_positions_inc.txt,1,1,6.1978847e-07,0.9999994
+Trunk Stability Push-up,m07_s05_e01_positions.txt,0,1,0.097932056,0.90206796
+Sit to Stand,m05_s05_e09_positions.txt,0,0,0.9990507,0.0009493035
+Rotary Stability,m08_s10_e06_positions_AUG.txt,0,0,0.9954442,0.00455585
+Deep Squat,m01_s08_e01_positions_inc.txt,1,1,0.076776825,0.9232232
+Trunk Stability Push-up,m07_s08_e07_positions.txt,0,0,0.885416,0.11458404
+Trunk Stability Push-up,m07_s08_e05_positions.txt,0,0,0.8843798,0.115620196
+Shoulder Abduction,m10_s04_e01_positions_inc_AUG.txt,1,1,0.009433456,0.99056655
+Deep Squat,m01_s07_e01_positions_AUG.txt,0,0,0.89373946,0.10626053
+Shoulder Mobility,m09_s09_e05_positions_inc.txt,1,0,0.5774518,0.42254817
+Inline Lunge,m03_s06_e05_positions_inc.txt,1,1,6.752878e-05,0.9999324
+Shoulder Mobility,m09_s10_e08_positions_inc_AUG.txt,1,1,0.007509433,0.9924906
+Shoulder Mobility,m09_s08_e01_positions_inc_AUG.txt,1,1,0.23136817,0.7686318
+Hurdle Step,m02_s03_e01_positions_AUG.txt,0,0,0.9988193,0.0011806665
+Standing Active Straight Leg Raise,m06_s03_e05_positions.txt,0,0,0.96594083,0.03405918
+Hurdle Step,m02_s04_e09_positions.txt,0,0,0.99290353,0.0070965122
+Sit to Stand,m05_s04_e02_positions_inc.txt,1,1,0.0014995479,0.99850047
+Shoulder Mobility,m09_s08_e08_positions.txt,0,0,0.9140191,0.08598092
+Rotary Stability,m08_s03_e02_positions_inc_AUG.txt,1,1,0.0016119403,0.99838805
+Sit to Stand,m05_s01_e01_positions.txt,0,0,0.9690971,0.030902969
+Shoulder Mobility,m09_s06_e03_positions.txt,0,0,0.90014213,0.09985783
+Standing Active Straight Leg Raise,m06_s04_e04_positions_inc_AUG.txt,1,1,0.004983883,0.99501616
+Shoulder Mobility,m09_s01_e04_positions_inc_AUG.txt,1,1,0.13205652,0.8679435
+Inline Lunge,m03_s06_e05_positions.txt,0,0,0.9980558,0.0019441859
+Sit to Stand,m05_s05_e03_positions_AUG.txt,0,0,0.99660397,0.0033959777
+Deep Squat,m01_s02_e08_positions_inc_AUG.txt,1,1,0.00017334454,0.9998267
+Inline Lunge,m03_s03_e08_positions_AUG.txt,0,0,0.9768933,0.023106756
+Inline Lunge,m03_s10_e05_positions_inc.txt,1,1,0.0029248612,0.9970752
+Rotary Stability,m08_s04_e05_positions_inc_AUG.txt,1,1,0.17685775,0.82314223
+Rotary Stability,m08_s09_e04_positions.txt,0,0,0.847452,0.15254794
+Inline Lunge,m03_s04_e05_positions_AUG.txt,0,0,0.99724007,0.002759972
+Hurdle Step,m02_s01_e09_positions_inc.txt,1,1,0.005675363,0.9943246
+Inline Lunge,m03_s10_e05_positions_inc_AUG.txt,1,1,0.0015925067,0.99840754
+Standing Active Straight Leg Raise,m06_s04_e03_positions_inc_AUG.txt,1,1,0.0057419925,0.9942579
+Rotary Stability,m08_s06_e02_positions_inc_AUG.txt,1,1,0.041072022,0.958928
+Hurdle Step,m02_s09_e09_positions_inc_AUG.txt,1,1,0.021516683,0.9784833
+Sit to Stand,m05_s10_e05_positions_AUG.txt,0,0,0.9537256,0.046274412
+Sit to Stand,m05_s01_e06_positions_AUG.txt,0,0,0.9974897,0.0025103376
+Inline Lunge,m03_s01_e10_positions.txt,0,0,0.99793696,0.002063099
+Deep Squat,m01_s06_e07_positions_inc_AUG.txt,1,1,0.0010481535,0.9989518
+Shoulder Abduction,m10_s09_e08_positions_inc.txt,1,1,0.036309104,0.9636909
+Deep Squat,m01_s07_e08_positions.txt,0,0,0.98489815,0.015101849
+Rotary Stability,m08_s02_e09_positions_inc.txt,1,1,0.013947379,0.98605263
+Hurdle Step,m02_s10_e10_positions_inc.txt,1,1,0.004578786,0.99542123
+Side Lunge,m04_s10_e05_positions.txt,0,0,0.999574,0.00042601512
+Trunk Stability Push-up,m07_s07_e07_positions_inc_AUG.txt,1,1,0.08080098,0.919199
+Shoulder Abduction,m10_s04_e02_positions_AUG.txt,0,0,0.7714762,0.22852384
+Inline Lunge,m03_s10_e07_positions.txt,0,0,0.99027693,0.009723042
+Trunk Stability Push-up,m07_s08_e06_positions_AUG.txt,0,0,0.7812509,0.21874915
+Rotary Stability,m08_s06_e08_positions_inc.txt,1,1,0.01693886,0.98306113
+Side Lunge,m04_s03_e06_positions.txt,0,0,0.9873568,0.012643258
+Shoulder Abduction,m10_s05_e03_positions_inc_AUG.txt,1,1,0.1592757,0.8407243
+Side Lunge,m04_s10_e09_positions_inc_AUG.txt,1,1,0.00082931644,0.99917066
+Sit to Stand,m05_s06_e03_positions_inc_AUG.txt,1,1,0.0065122857,0.9934877
+Inline Lunge,m03_s05_e05_positions_inc.txt,1,1,2.0543823e-06,0.999998
+Shoulder Mobility,m09_s10_e10_positions_inc.txt,1,1,0.005919728,0.99408025
+Side Lunge,m04_s06_e02_positions_inc.txt,1,1,0.0012462315,0.9987538
+Standing Active Straight Leg Raise,m06_s01_e09_positions_inc_AUG.txt,1,1,0.033033494,0.96696645
+Shoulder Abduction,m10_s09_e01_positions.txt,0,1,0.26011685,0.73988307
+Trunk Stability Push-up,m07_s05_e06_positions_AUG.txt,0,0,0.6569904,0.3430096
+Hurdle Step,m02_s05_e07_positions_AUG.txt,0,0,0.93242675,0.06757327
+Sit to Stand,m05_s04_e10_positions_AUG.txt,0,0,0.99485105,0.0051488895
+Deep Squat,m01_s08_e02_positions_inc.txt,1,0,0.5557455,0.44425452
+Deep Squat,m01_s01_e08_positions.txt,0,0,0.99790215,0.0020977934
+Sit to Stand,m05_s03_e03_positions_AUG.txt,0,0,0.9996561,0.0003439378
+Side Lunge,m04_s03_e05_positions.txt,0,0,0.9972024,0.0027976367
+Trunk Stability Push-up,m07_s06_e01_positions.txt,0,0,0.5209207,0.47907928
+Standing Active Straight Leg Raise,m06_s06_e07_positions.txt,0,0,0.80979866,0.1902013
+Sit to Stand,m05_s10_e03_positions_inc_AUG.txt,1,1,1.5745344e-06,0.99999845
+Standing Active Straight Leg Raise,m06_s10_e07_positions.txt,0,0,0.9852969,0.0147030745
+Inline Lunge,m03_s04_e02_positions_AUG.txt,0,0,0.7890377,0.21096227
+Deep Squat,m01_s07_e07_positions_inc.txt,1,1,0.014760714,0.98523927
+Shoulder Mobility,m09_s05_e08_positions_AUG.txt,0,0,0.7442694,0.25573063
+Shoulder Abduction,m10_s01_e01_positions.txt,0,0,0.9315143,0.06848567
+Trunk Stability Push-up,m07_s08_e03_positions_inc.txt,1,1,0.011450053,0.9885499
+Trunk Stability Push-up,m07_s01_e04_positions.txt,0,0,0.70058423,0.2994157
+Standing Active Straight Leg Raise,m06_s04_e01_positions_AUG.txt,0,0,0.9970651,0.0029349243
+Standing Active Straight Leg Raise,m06_s04_e03_positions_inc.txt,1,1,0.007486999,0.99251306
+Side Lunge,m04_s09_e04_positions_AUG.txt,0,0,0.99196327,0.008036688
+Shoulder Mobility,m09_s05_e02_positions.txt,0,1,0.10863541,0.8913646
+Shoulder Mobility,m09_s08_e07_positions_AUG.txt,0,0,0.8382608,0.16173911
+Inline Lunge,m03_s06_e09_positions_inc.txt,1,1,0.35913596,0.6408641
+Inline Lunge,m03_s09_e01_positions_inc.txt,1,1,0.08161295,0.91838706
+Side Lunge,m04_s07_e05_positions_inc_AUG.txt,1,1,0.38136095,0.61863905
+Trunk Stability Push-up,m07_s06_e08_positions_AUG.txt,0,0,0.69781095,0.30218905
+Trunk Stability Push-up,m07_s05_e06_positions_inc_AUG.txt,1,1,0.007922939,0.9920771
+Rotary Stability,m08_s10_e07_positions_inc.txt,1,1,0.018243674,0.9817563
+Inline Lunge,m03_s10_e04_positions.txt,0,0,0.9851244,0.014875643
+Rotary Stability,m08_s04_e07_positions_inc.txt,1,1,0.001544483,0.9984555
+Trunk Stability Push-up,m07_s07_e03_positions_inc_AUG.txt,1,0,0.9771607,0.02283926
+Shoulder Abduction,m10_s03_e09_positions.txt,0,0,0.75445765,0.24554236
+Side Lunge,m04_s01_e04_positions_inc_AUG.txt,1,1,0.0124600865,0.9875399
+Rotary Stability,m08_s03_e03_positions_AUG.txt,0,0,0.86422956,0.13577044
+Inline Lunge,m03_s01_e02_positions_AUG.txt,0,0,0.9887621,0.011237937
+Sit to Stand,m05_s05_e02_positions_inc.txt,1,1,0.004567089,0.995433
+Sit to Stand,m05_s09_e06_positions.txt,0,0,0.9811544,0.018845664
+Side Lunge,m04_s03_e05_positions_inc_AUG.txt,1,1,4.6194837e-05,0.99995375
+Inline Lunge,m03_s01_e10_positions_inc.txt,1,1,0.00015069351,0.9998493
+Standing Active Straight Leg Raise,m06_s05_e08_positions_AUG.txt,0,0,0.57583344,0.42416656
+Inline Lunge,m03_s04_e08_positions.txt,0,0,0.99564797,0.0043520657
+Hurdle Step,m02_s06_e04_positions_inc_AUG.txt,1,1,0.20336747,0.7966325
+Trunk Stability Push-up,m07_s07_e10_positions_inc_AUG.txt,1,1,0.0064361314,0.99356383
+Sit to Stand,m05_s05_e08_positions_AUG.txt,0,0,0.99716216,0.0028378088
+Shoulder Mobility,m09_s05_e02_positions_inc.txt,1,0,0.8846201,0.115379885
+Inline Lunge,m03_s09_e03_positions.txt,0,0,0.9551794,0.044820648
+Rotary Stability,m08_s09_e05_positions_inc_AUG.txt,1,1,0.0010349937,0.998965
+Sit to Stand,m05_s04_e10_positions_inc.txt,1,1,0.00027204564,0.9997279
+Trunk Stability Push-up,m07_s07_e06_positions_inc.txt,1,1,0.0028634723,0.9971365
+Side Lunge,m04_s08_e09_positions_inc_AUG.txt,1,1,0.035627726,0.96437234
+Deep Squat,m01_s02_e01_positions_inc.txt,1,1,5.207859e-06,0.99999475
+Hurdle Step,m02_s01_e01_positions_AUG.txt,0,0,0.74998385,0.2500162
+Rotary Stability,m08_s10_e01_positions_inc.txt,1,1,0.03687132,0.9631287
+Shoulder Mobility,m09_s02_e01_positions.txt,0,1,0.22152735,0.77847266
+Rotary Stability,m08_s05_e04_positions_inc.txt,1,1,0.17801967,0.82198036
+Shoulder Abduction,m10_s01_e01_positions_inc.txt,1,1,0.024760123,0.97523993
+Trunk Stability Push-up,m07_s04_e09_positions_AUG.txt,0,0,0.6322879,0.36771205
+Rotary Stability,m08_s10_e09_positions_AUG.txt,0,0,0.9959247,0.00407529
+Standing Active Straight Leg Raise,m06_s05_e07_positions_inc.txt,1,1,0.0036044219,0.99639565
+Side Lunge,m04_s08_e05_positions_AUG.txt,0,0,0.9967955,0.003204476
+Sit to Stand,m05_s02_e08_positions.txt,0,0,0.6173809,0.38261908
+Rotary Stability,m08_s01_e05_positions.txt,0,0,0.9982981,0.0017018642
+Trunk Stability Push-up,m07_s08_e02_positions.txt,0,0,0.96628034,0.033719715
+Standing Active Straight Leg Raise,m06_s06_e04_positions_inc.txt,1,0,0.5392065,0.46079344
+Trunk Stability Push-up,m07_s03_e01_positions_AUG.txt,0,0,0.9335912,0.066408865
+Trunk Stability Push-up,m07_s01_e06_positions_AUG.txt,0,0,0.6552196,0.3447803
+Rotary Stability,m08_s03_e05_positions_inc_AUG.txt,1,1,0.24530666,0.7546933
+Sit to Stand,m05_s06_e08_positions_AUG.txt,0,0,0.9985121,0.001487912
+Shoulder Abduction,m10_s08_e09_positions_AUG.txt,0,0,0.753257,0.24674304
+Standing Active Straight Leg Raise,m06_s06_e04_positions_AUG.txt,0,1,0.31468302,0.68531704
+Shoulder Mobility,m09_s01_e05_positions_inc_AUG.txt,1,1,6.9933354e-05,0.99993
+Inline Lunge,m03_s04_e07_positions.txt,0,0,0.98103106,0.018968998
+Rotary Stability,m08_s03_e04_positions.txt,0,1,0.011859205,0.9881408
+Hurdle Step,m02_s03_e07_positions_AUG.txt,0,1,0.0026857888,0.99731416
+Hurdle Step,m02_s10_e09_positions_AUG.txt,0,0,0.96897453,0.031025527
+Shoulder Abduction,m10_s04_e06_positions.txt,0,0,0.80946803,0.19053191
+Sit to Stand,m05_s03_e01_positions_inc.txt,1,0,0.9969105,0.003089532
+Side Lunge,m04_s01_e09_positions_inc.txt,1,1,6.0563558e-05,0.99993944
+Sit to Stand,m05_s09_e01_positions_inc_AUG.txt,1,1,0.0054823724,0.9945176
+Sit to Stand,m05_s07_e02_positions.txt,0,0,0.9851907,0.014809279
+Deep Squat,m01_s06_e10_positions_inc.txt,1,1,0.00014299658,0.99985695
+Shoulder Abduction,m10_s06_e10_positions_inc.txt,1,1,0.39097792,0.6090221
+Trunk Stability Push-up,m07_s08_e10_positions_inc_AUG.txt,1,1,0.06398971,0.93601036
+Sit to Stand,m05_s09_e10_positions_inc_AUG.txt,1,1,2.9853207e-05,0.9999702
+Side Lunge,m04_s09_e04_positions_inc_AUG.txt,1,1,0.0074575897,0.9925424
+Inline Lunge,m03_s01_e01_positions_AUG.txt,0,0,0.9640861,0.03591383
+Shoulder Mobility,m09_s10_e04_positions.txt,0,0,0.9325898,0.06741019
+Side Lunge,m04_s06_e06_positions_inc.txt,1,1,0.0015050855,0.99849486
+Inline Lunge,m03_s05_e09_positions_inc_AUG.txt,1,1,0.0011745978,0.9988254
+Rotary Stability,m08_s01_e03_positions_inc.txt,1,1,0.00365491,0.9963451
+Shoulder Abduction,m10_s09_e05_positions_inc.txt,1,1,0.0018351759,0.99816483
+Sit to Stand,m05_s10_e06_positions.txt,0,0,0.9989459,0.0010540887
+Inline Lunge,m03_s01_e01_positions.txt,0,0,0.97786283,0.022137152
+Deep Squat,m01_s09_e03_positions_inc.txt,1,1,0.0018885363,0.9981115
+Deep Squat,m01_s08_e04_positions.txt,0,0,0.9996257,0.00037426504
+Side Lunge,m04_s02_e10_positions_inc_AUG.txt,1,1,0.00072105456,0.99927896
+Shoulder Abduction,m10_s03_e08_positions.txt,0,0,0.7772799,0.22272006
+Rotary Stability,m08_s10_e02_positions_inc.txt,1,1,0.0145698525,0.9854301
+Side Lunge,m04_s02_e04_positions_inc_AUG.txt,1,1,0.00023522147,0.99976474
+Hurdle Step,m02_s09_e07_positions_inc.txt,1,1,0.008324371,0.9916756
+Trunk Stability Push-up,m07_s07_e05_positions.txt,0,0,0.9945851,0.005414881
+Standing Active Straight Leg Raise,m06_s03_e08_positions_inc_AUG.txt,1,0,0.7746477,0.22535229
+Shoulder Abduction,m10_s02_e06_positions_AUG.txt,0,0,0.81838447,0.18161553
+Hurdle Step,m02_s01_e03_positions_AUG.txt,0,0,0.9991571,0.00084293337
+Inline Lunge,m03_s10_e03_positions_inc.txt,1,1,0.0024644018,0.9975356
+Inline Lunge,m03_s10_e04_positions_inc_AUG.txt,1,1,0.05700899,0.9429911
+Rotary Stability,m08_s02_e10_positions_AUG.txt,0,0,0.9340051,0.06599493
+Trunk Stability Push-up,m07_s05_e05_positions.txt,0,0,0.63180983,0.36819017
+Sit to Stand,m05_s06_e01_positions.txt,0,0,0.9987184,0.0012816652
+Side Lunge,m04_s09_e05_positions_inc.txt,1,1,0.0018249995,0.998175
+Side Lunge,m04_s06_e09_positions_inc_AUG.txt,1,1,0.0018626179,0.99813735
+Deep Squat,m01_s09_e01_positions.txt,0,0,0.81795025,0.18204974
+Shoulder Mobility,m09_s01_e01_positions_inc.txt,1,0,0.8503441,0.14965591
+Inline Lunge,m03_s09_e02_positions.txt,0,0,0.9908398,0.009160204
+Rotary Stability,m08_s08_e04_positions_AUG.txt,0,0,0.846359,0.15364097
+Hurdle Step,m02_s01_e02_positions.txt,0,1,0.091855675,0.9081443
+Side Lunge,m04_s09_e08_positions_inc.txt,1,1,0.00022082246,0.99977916
+Deep Squat,m01_s05_e03_positions_inc.txt,1,1,0.025617816,0.97438216
+Trunk Stability Push-up,m07_s06_e03_positions_inc_AUG.txt,1,0,0.7734043,0.22659571
+Shoulder Mobility,m09_s02_e10_positions.txt,0,0,0.6772344,0.32276562
+Sit to Stand,m05_s03_e04_positions_inc_AUG.txt,1,1,0.0008134913,0.99918646
+Trunk Stability Push-up,m07_s09_e01_positions_inc.txt,1,1,0.03637894,0.96362114
+Hurdle Step,m02_s07_e08_positions_inc_AUG.txt,1,1,0.0036936307,0.9963064
+Sit to Stand,m05_s01_e05_positions.txt,0,1,0.38401264,0.61598736
+Side Lunge,m04_s07_e02_positions_inc_AUG.txt,1,1,0.1894339,0.8105661
+Trunk Stability Push-up,m07_s03_e04_positions_inc_AUG.txt,1,1,0.010520706,0.98947936
+Rotary Stability,m08_s07_e03_positions_inc.txt,1,0,0.97734094,0.022659121
+Sit to Stand,m05_s02_e10_positions_AUG.txt,0,0,0.5153475,0.4846525
+Shoulder Abduction,m10_s01_e08_positions_AUG.txt,0,0,0.87240833,0.12759167
+Trunk Stability Push-up,m07_s09_e02_positions_inc_AUG.txt,1,1,0.026468439,0.97353154
+Hurdle Step,m02_s10_e02_positions_inc_AUG.txt,1,1,0.032984223,0.96701574
+Hurdle Step,m02_s06_e01_positions_inc.txt,1,1,0.007710598,0.99228936
+Inline Lunge,m03_s10_e02_positions_inc_AUG.txt,1,1,0.035854492,0.96414554
+Rotary Stability,m08_s05_e10_positions_inc_AUG.txt,1,1,0.019303987,0.980696
+Rotary Stability,m08_s06_e06_positions_inc.txt,1,1,0.036809746,0.96319026
+Shoulder Abduction,m10_s05_e06_positions_inc.txt,1,1,0.011154928,0.98884505
+Shoulder Mobility,m09_s01_e03_positions_inc.txt,1,0,0.741131,0.25886896
+Trunk Stability Push-up,m07_s03_e02_positions_inc.txt,1,1,0.029382603,0.97061735
+Deep Squat,m01_s10_e09_positions_AUG.txt,0,0,0.99747545,0.0025245491
+Side Lunge,m04_s01_e10_positions.txt,0,0,0.95601827,0.04398177
+Rotary Stability,m08_s01_e10_positions_inc.txt,1,1,0.011509203,0.9884908
+Shoulder Abduction,m10_s05_e09_positions.txt,0,0,0.58233726,0.41766274
+Standing Active Straight Leg Raise,m06_s04_e02_positions_AUG.txt,0,0,0.99342936,0.0065705855
+Sit to Stand,m05_s02_e10_positions.txt,0,0,0.530331,0.46966907
+Shoulder Mobility,m09_s03_e06_positions_AUG.txt,0,0,0.69986427,0.30013576
+Hurdle Step,m02_s07_e07_positions_inc_AUG.txt,1,1,0.0109219095,0.9890781
+Inline Lunge,m03_s01_e04_positions.txt,0,0,0.9895946,0.010405467
+Standing Active Straight Leg Raise,m06_s09_e02_positions.txt,0,0,0.8415679,0.15843213
+Shoulder Mobility,m09_s10_e01_positions.txt,0,0,0.7668047,0.2331953
+Rotary Stability,m08_s10_e05_positions_inc.txt,1,1,0.0020745734,0.9979254
+Side Lunge,m04_s10_e09_positions_AUG.txt,0,0,0.9994318,0.00056820933
+Trunk Stability Push-up,m07_s05_e03_positions_AUG.txt,0,0,0.58612096,0.413879
+Rotary Stability,m08_s07_e05_positions_AUG.txt,0,0,0.99362236,0.006377639
+Inline Lunge,m03_s01_e04_positions_inc.txt,1,1,0.0071335966,0.9928664
+Shoulder Abduction,m10_s10_e02_positions_inc_AUG.txt,1,1,0.024148798,0.9758512
+Trunk Stability Push-up,m07_s05_e08_positions.txt,0,0,0.6202897,0.3797103
+Standing Active Straight Leg Raise,m06_s08_e06_positions.txt,0,0,0.6776638,0.3223362
+Shoulder Abduction,m10_s09_e04_positions_inc_AUG.txt,1,1,0.057529297,0.9424707
+Side Lunge,m04_s04_e04_positions_AUG.txt,0,0,0.9923955,0.0076044477
+Sit to Stand,m05_s01_e03_positions_inc.txt,1,1,0.0016884336,0.9983115
+Side Lunge,m04_s10_e06_positions.txt,0,0,0.9992655,0.0007344777
+Side Lunge,m04_s07_e04_positions_inc.txt,1,1,0.0152699305,0.98473006
+Deep Squat,m01_s01_e10_positions_inc.txt,1,1,5.2393244e-07,0.9999995
+Trunk Stability Push-up,m07_s03_e02_positions.txt,0,0,0.8708279,0.12917209
+Sit to Stand,m05_s01_e08_positions_AUG.txt,0,0,0.9951544,0.004845603
+Rotary Stability,m08_s10_e04_positions_inc.txt,1,1,0.009924006,0.990076
+Rotary Stability,m08_s01_e01_positions.txt,0,0,0.99868053,0.0013194418
+Inline Lunge,m03_s05_e03_positions.txt,0,0,0.99370366,0.00629637
+Inline Lunge,m03_s04_e05_positions_inc_AUG.txt,1,1,0.005308624,0.9946913
+Shoulder Mobility,m09_s10_e02_positions_inc.txt,1,1,0.0030621355,0.9969379
+Shoulder Mobility,m09_s07_e03_positions_inc_AUG.txt,1,1,0.044686034,0.955314
+Deep Squat,m01_s01_e01_positions_AUG.txt,0,1,0.056824893,0.94317514
+Deep Squat,m01_s08_e06_positions_AUG.txt,0,0,0.99957734,0.00042268672
+Hurdle Step,m02_s06_e02_positions_inc_AUG.txt,1,1,0.14889544,0.85110456
+Inline Lunge,m03_s02_e04_positions_inc_AUG.txt,1,1,0.0029296083,0.9970703
+Rotary Stability,m08_s04_e03_positions_inc.txt,1,1,0.18502216,0.8149779
+Shoulder Abduction,m10_s08_e06_positions_AUG.txt,0,0,0.72810596,0.271894
+Rotary Stability,m08_s07_e08_positions_inc_AUG.txt,1,1,0.030696103,0.9693039
+Rotary Stability,m08_s08_e06_positions_inc.txt,1,1,0.032298453,0.96770155
+Trunk Stability Push-up,m07_s04_e02_positions.txt,0,0,0.77914196,0.22085801
+Trunk Stability Push-up,m07_s01_e01_positions_inc_AUG.txt,1,1,0.29870647,0.7012935
+Trunk Stability Push-up,m07_s10_e06_positions_inc_AUG.txt,1,1,0.21106014,0.78893983
+Side Lunge,m04_s03_e08_positions.txt,0,0,0.9995943,0.0004057927
+Shoulder Abduction,m10_s08_e08_positions.txt,0,0,0.8801096,0.11989036
+Deep Squat,m01_s01_e07_positions_AUG.txt,0,0,0.9919315,0.008068492
+Standing Active Straight Leg Raise,m06_s07_e07_positions_AUG.txt,0,0,0.97131336,0.028686678
+Inline Lunge,m03_s05_e03_positions_inc.txt,1,1,0.001296993,0.998703
+Shoulder Abduction,m10_s01_e03_positions_AUG.txt,0,0,0.8745457,0.1254543
+Sit to Stand,m05_s08_e08_positions_inc.txt,1,1,2.1541693e-05,0.9999784
+Shoulder Mobility,m09_s06_e01_positions_inc.txt,1,0,0.9034458,0.09655426
+Standing Active Straight Leg Raise,m06_s02_e04_positions.txt,0,0,0.9117699,0.08823009
+Inline Lunge,m03_s03_e10_positions_inc.txt,1,1,0.0019263863,0.9980736
+Side Lunge,m04_s09_e02_positions_AUG.txt,0,0,0.99151057,0.00848944
+Shoulder Abduction,m10_s08_e02_positions_inc_AUG.txt,1,1,0.0053916764,0.9946083
+Deep Squat,m01_s01_e06_positions_inc_AUG.txt,1,1,0.00022474956,0.99977523
+Shoulder Mobility,m09_s01_e05_positions_inc.txt,1,1,0.00023051069,0.9997695
+Inline Lunge,m03_s03_e10_positions_inc_AUG.txt,1,1,0.0017585075,0.99824154
+Trunk Stability Push-up,m07_s05_e08_positions_AUG.txt,0,0,0.592968,0.40703195
+Hurdle Step,m02_s05_e06_positions_inc.txt,1,1,0.000502661,0.9994973
+Standing Active Straight Leg Raise,m06_s01_e05_positions_inc_AUG.txt,1,1,0.043090653,0.95690936
+Deep Squat,m01_s04_e07_positions_inc.txt,1,1,0.007054293,0.99294573
+Hurdle Step,m02_s03_e04_positions.txt,0,0,0.9923953,0.0076047652
+Standing Active Straight Leg Raise,m06_s04_e01_positions_inc.txt,1,1,0.0026199068,0.9973801
+Shoulder Mobility,m09_s09_e09_positions_inc_AUG.txt,1,1,0.12834466,0.87165534
+Deep Squat,m01_s02_e08_positions.txt,0,0,0.9991423,0.00085765164
+Rotary Stability,m08_s03_e04_positions_inc_AUG.txt,1,1,0.28487158,0.7151284
+Shoulder Mobility,m09_s10_e06_positions_inc.txt,1,0,0.5924069,0.40759304
+Inline Lunge,m03_s05_e02_positions_inc.txt,1,1,0.06926344,0.9307366
+Trunk Stability Push-up,m07_s06_e01_positions_AUG.txt,0,0,0.5250066,0.47499335
+Hurdle Step,m02_s05_e09_positions_inc_AUG.txt,1,1,0.010389197,0.9896108
+Hurdle Step,m02_s04_e02_positions.txt,0,0,0.99243015,0.0075698257
+Standing Active Straight Leg Raise,m06_s04_e01_positions_inc_AUG.txt,1,1,0.0022236807,0.9977763
+Inline Lunge,m03_s06_e06_positions.txt,0,0,0.9995029,0.00049706374
+Hurdle Step,m02_s07_e04_positions_inc_AUG.txt,1,1,0.049771346,0.95022863
+Shoulder Abduction,m10_s10_e08_positions_AUG.txt,0,0,0.6527275,0.34727252
+Hurdle Step,m02_s06_e03_positions_inc.txt,1,1,0.056552738,0.94344723
+Inline Lunge,m03_s10_e06_positions_inc_AUG.txt,1,1,0.0057362705,0.9942637
+Rotary Stability,m08_s03_e01_positions_AUG.txt,0,1,0.004418166,0.9955818
+Shoulder Abduction,m10_s10_e01_positions_AUG.txt,0,1,0.07344481,0.92655516
+Standing Active Straight Leg Raise,m06_s02_e09_positions.txt,0,0,0.92308027,0.076919734
+Rotary Stability,m08_s05_e04_positions.txt,0,0,0.5963544,0.40364552
+Trunk Stability Push-up,m07_s03_e05_positions.txt,0,0,0.932531,0.06746894
+Deep Squat,m01_s06_e07_positions.txt,0,0,0.78050435,0.21949558
+Hurdle Step,m02_s05_e02_positions_AUG.txt,0,0,0.8992538,0.10074622
+Sit to Stand,m05_s09_e09_positions_AUG.txt,0,0,0.9983297,0.0016702554
+Side Lunge,m04_s05_e10_positions_inc_AUG.txt,1,1,1.3170231e-05,0.9999869
+Shoulder Mobility,m09_s10_e03_positions_inc.txt,1,0,0.79967105,0.20032892
+Inline Lunge,m03_s05_e08_positions_inc.txt,1,1,0.2235359,0.77646416
+Side Lunge,m04_s10_e02_positions.txt,0,0,0.99934524,0.0006547928
+Deep Squat,m01_s07_e06_positions.txt,0,0,0.99494356,0.00505644
+Rotary Stability,m08_s06_e02_positions.txt,0,0,0.996741,0.0032589778
+Rotary Stability,m08_s04_e01_positions_inc.txt,1,1,0.0067928326,0.99320716
+Standing Active Straight Leg Raise,m06_s09_e07_positions_AUG.txt,0,0,0.5058041,0.49419585
+Standing Active Straight Leg Raise,m06_s06_e03_positions_inc.txt,1,0,0.74940354,0.25059646
+Side Lunge,m04_s05_e06_positions_inc.txt,1,1,0.0056440467,0.994356
+Rotary Stability,m08_s07_e03_positions_AUG.txt,0,0,0.9552933,0.04470669
+Side Lunge,m04_s04_e04_positions.txt,0,0,0.99410987,0.005890103
+Deep Squat,m01_s03_e05_positions_inc_AUG.txt,1,1,7.788664e-08,0.9999999
+Shoulder Mobility,m09_s03_e02_positions_inc_AUG.txt,1,1,0.009267103,0.9907329
+Deep Squat,m01_s07_e03_positions_inc_AUG.txt,1,1,0.001924059,0.99807596
+Shoulder Mobility,m09_s04_e02_positions_inc.txt,1,0,0.81343895,0.18656106
+Standing Active Straight Leg Raise,m06_s02_e05_positions_inc.txt,1,1,0.002169864,0.9978301
+Shoulder Abduction,m10_s04_e01_positions.txt,0,0,0.7543282,0.24567175
+Side Lunge,m04_s02_e10_positions.txt,0,0,0.9446136,0.055386364
+Deep Squat,m01_s08_e06_positions_inc.txt,1,1,0.023510087,0.9764899
+Standing Active Straight Leg Raise,m06_s05_e01_positions_AUG.txt,0,0,0.9933342,0.006665769
+Sit to Stand,m05_s07_e05_positions_AUG.txt,0,0,0.9985719,0.0014280553
+Hurdle Step,m02_s08_e03_positions_inc.txt,1,1,0.004255059,0.9957449
+Shoulder Mobility,m09_s02_e07_positions_inc_AUG.txt,1,1,0.020057214,0.97994274
+Standing Active Straight Leg Raise,m06_s01_e04_positions_inc.txt,1,1,0.029738432,0.9702616
+Shoulder Mobility,m09_s03_e03_positions.txt,0,0,0.7035089,0.29649106
+Deep Squat,m01_s08_e07_positions.txt,0,0,0.9978758,0.002124144
+Hurdle Step,m02_s04_e08_positions_inc_AUG.txt,1,1,0.015560965,0.9844391
+Shoulder Abduction,m10_s05_e09_positions_AUG.txt,0,1,0.063741125,0.93625885
+Rotary Stability,m08_s03_e05_positions.txt,0,1,0.13392152,0.86607844
+Inline Lunge,m03_s06_e07_positions_inc.txt,1,1,0.040858515,0.95914143
+Sit to Stand,m05_s01_e07_positions_AUG.txt,0,0,0.99869305,0.001307006
+Hurdle Step,m02_s08_e03_positions_AUG.txt,0,0,0.9996119,0.00038810127
+Trunk Stability Push-up,m07_s05_e02_positions.txt,0,1,0.33540738,0.6645926
+Hurdle Step,m02_s09_e01_positions_inc.txt,1,1,0.017164428,0.9828356
+Rotary Stability,m08_s05_e04_positions_AUG.txt,0,0,0.5930576,0.4069425
+Hurdle Step,m02_s10_e07_positions.txt,0,0,0.70969486,0.29030514
+Side Lunge,m04_s06_e01_positions.txt,0,0,0.8503756,0.14962439
+Deep Squat,m01_s08_e08_positions_inc_AUG.txt,1,1,0.027437244,0.9725628
+Trunk Stability Push-up,m07_s02_e08_positions_inc.txt,1,0,0.9185547,0.081445344
+Shoulder Abduction,m10_s10_e07_positions_inc.txt,1,1,0.0062233033,0.9937767
+Sit to Stand,m05_s06_e05_positions.txt,0,0,0.99803275,0.0019672024
+Side Lunge,m04_s02_e05_positions_inc_AUG.txt,1,1,0.006993111,0.9930068
+Deep Squat,m01_s08_e02_positions_AUG.txt,0,0,0.99774987,0.00225008
+Side Lunge,m04_s09_e07_positions.txt,0,0,0.9993019,0.0006981206
+Shoulder Abduction,m10_s08_e10_positions_inc.txt,1,1,0.046866037,0.95313394
+Side Lunge,m04_s07_e07_positions.txt,0,0,0.99874926,0.001250693
+Sit to Stand,m05_s03_e02_positions_AUG.txt,0,0,0.9825848,0.017415276
+Hurdle Step,m02_s02_e05_positions_AUG.txt,0,0,0.99445903,0.005540987
+Sit to Stand,m05_s03_e08_positions_inc_AUG.txt,1,1,0.0059273425,0.9940726
+Side Lunge,m04_s05_e04_positions_inc.txt,1,1,0.0012672578,0.99873275
+Rotary Stability,m08_s05_e04_positions_inc_AUG.txt,1,1,0.19512127,0.8048787
+Sit to Stand,m05_s10_e10_positions.txt,0,0,0.84612805,0.15387201
+Sit to Stand,m05_s03_e06_positions_AUG.txt,0,0,0.9925954,0.0074046156
+Sit to Stand,m05_s07_e01_positions.txt,0,0,0.99970275,0.00029723352
+Side Lunge,m04_s07_e01_positions_AUG.txt,0,0,0.9886903,0.0113096535
+Shoulder Abduction,m10_s03_e01_positions_inc_AUG.txt,1,1,0.08795892,0.91204107
+Standing Active Straight Leg Raise,m06_s03_e03_positions_inc_AUG.txt,1,1,0.24328615,0.7567139
+Inline Lunge,m03_s08_e10_positions_inc.txt,1,1,0.034170374,0.9658296
+Side Lunge,m04_s08_e08_positions_inc.txt,1,1,0.0072324895,0.99276745
+Hurdle Step,m02_s08_e07_positions_inc.txt,1,1,0.0034869018,0.99651307
+Hurdle Step,m02_s06_e07_positions_inc.txt,1,1,0.019753419,0.98024654
+Trunk Stability Push-up,m07_s05_e04_positions_inc.txt,1,1,0.00055448676,0.9994455
+Rotary Stability,m08_s06_e04_positions_inc_AUG.txt,1,1,0.105115406,0.8948846
+Trunk Stability Push-up,m07_s02_e09_positions.txt,0,0,0.8412033,0.15879673
+Rotary Stability,m08_s03_e04_positions_AUG.txt,0,1,0.0033224495,0.9966775
+Hurdle Step,m02_s02_e06_positions.txt,0,0,0.99571335,0.0042866915
+Standing Active Straight Leg Raise,m06_s07_e03_positions_AUG.txt,0,0,0.99171305,0.008286913
+Hurdle Step,m02_s10_e04_positions_AUG.txt,0,0,0.9935894,0.006410593
+Standing Active Straight Leg Raise,m06_s08_e10_positions.txt,0,0,0.9962572,0.0037428273
+Inline Lunge,m03_s09_e02_positions_AUG.txt,0,0,0.9905551,0.009444936
+Hurdle Step,m02_s01_e09_positions.txt,0,1,0.05179682,0.94820315
+Trunk Stability Push-up,m07_s02_e01_positions_inc.txt,1,1,0.17489798,0.82510203
+Trunk Stability Push-up,m07_s03_e06_positions_AUG.txt,0,0,0.89702547,0.102974504
+Sit to Stand,m05_s07_e05_positions.txt,0,0,0.99881953,0.0011804574
+Standing Active Straight Leg Raise,m06_s08_e05_positions.txt,0,0,0.99767965,0.002320377
+Trunk Stability Push-up,m07_s03_e08_positions_inc.txt,1,1,0.027381457,0.9726185
+Side Lunge,m04_s04_e03_positions.txt,0,0,0.9932255,0.006774462
+Inline Lunge,m03_s07_e01_positions.txt,0,0,0.9992442,0.0007557851
+Inline Lunge,m03_s03_e03_positions_inc.txt,1,1,0.000104534,0.99989545
+Trunk Stability Push-up,m07_s01_e02_positions_inc.txt,1,0,0.8139606,0.18603936
+Standing Active Straight Leg Raise,m06_s05_e01_positions_inc_AUG.txt,1,1,0.012288772,0.98771125
+Trunk Stability Push-up,m07_s01_e05_positions.txt,0,0,0.87519485,0.12480508
+Deep Squat,m01_s08_e10_positions_inc.txt,1,0,0.98042876,0.019571275
+Side Lunge,m04_s10_e10_positions.txt,0,0,0.99798346,0.0020165576
+Trunk Stability Push-up,m07_s04_e02_positions_AUG.txt,0,0,0.7432871,0.2567129
+Sit to Stand,m05_s06_e10_positions_inc.txt,1,1,0.00031981192,0.99968016
+Rotary Stability,m08_s04_e02_positions_inc_AUG.txt,1,1,0.010097439,0.9899026
+Shoulder Abduction,m10_s01_e03_positions_inc.txt,1,1,0.19293876,0.8070612
+Rotary Stability,m08_s06_e10_positions_AUG.txt,0,0,0.87293667,0.12706335
+Shoulder Abduction,m10_s05_e06_positions_AUG.txt,0,0,0.7192696,0.2807304
+Shoulder Mobility,m09_s10_e02_positions_AUG.txt,0,0,0.5203803,0.47961965
+Standing Active Straight Leg Raise,m06_s10_e10_positions_inc_AUG.txt,1,1,0.0058082454,0.9941917
+Side Lunge,m04_s03_e09_positions_AUG.txt,0,0,0.99905795,0.00094208407
+Side Lunge,m04_s01_e05_positions_inc.txt,1,1,1.2818311e-06,0.9999987
+Shoulder Mobility,m09_s02_e08_positions_inc_AUG.txt,1,0,0.7429887,0.2570113
+Hurdle Step,m02_s07_e06_positions.txt,0,0,0.5971341,0.40286595
+Shoulder Abduction,m10_s01_e07_positions_inc_AUG.txt,1,1,0.0076996465,0.9923004
+Trunk Stability Push-up,m07_s04_e01_positions_inc.txt,1,1,0.10743763,0.8925623
+Shoulder Abduction,m10_s04_e09_positions_AUG.txt,0,0,0.75404215,0.24595785
+Trunk Stability Push-up,m07_s04_e06_positions.txt,0,0,0.73426276,0.26573724
+Trunk Stability Push-up,m07_s10_e02_positions.txt,0,0,0.9235632,0.07643684
+Shoulder Abduction,m10_s10_e04_positions_inc_AUG.txt,1,1,0.0918474,0.9081526
+Shoulder Mobility,m09_s01_e08_positions_inc.txt,1,0,0.69550806,0.30449197
+Shoulder Mobility,m09_s05_e10_positions_inc_AUG.txt,1,1,0.0012779039,0.998722
+Sit to Stand,m05_s02_e09_positions_inc_AUG.txt,1,1,0.1987052,0.8012948
+Sit to Stand,m05_s10_e03_positions_inc.txt,1,1,1.7415726e-06,0.9999982
+Rotary Stability,m08_s02_e01_positions_inc.txt,1,1,0.016718507,0.98328143
+Inline Lunge,m03_s03_e08_positions_inc.txt,1,1,0.001271983,0.998728
+Side Lunge,m04_s10_e03_positions_inc_AUG.txt,1,1,0.0012967249,0.99870324
+Shoulder Mobility,m09_s04_e09_positions_inc.txt,1,0,0.65843433,0.34156567
+Shoulder Mobility,m09_s08_e04_positions_AUG.txt,0,0,0.9000291,0.09997088
+Shoulder Abduction,m10_s04_e04_positions_inc.txt,1,1,0.010829338,0.9891706
+Hurdle Step,m02_s06_e02_positions_inc.txt,1,1,0.26766762,0.73233235
+Side Lunge,m04_s10_e03_positions_inc.txt,1,1,0.0014046123,0.9985954
+Hurdle Step,m02_s06_e01_positions_inc_AUG.txt,1,1,0.0051781363,0.9948219
+Hurdle Step,m02_s07_e09_positions_AUG.txt,0,0,0.9900566,0.009943364
+Trunk Stability Push-up,m07_s09_e04_positions_AUG.txt,0,0,0.79239285,0.20760716
+Inline Lunge,m03_s09_e08_positions_inc_AUG.txt,1,1,0.011319202,0.98868084
+Hurdle Step,m02_s09_e10_positions_AUG.txt,0,0,0.93432397,0.06567601
+Sit to Stand,m05_s10_e03_positions_AUG.txt,0,0,0.9995437,0.00045618846
+Shoulder Mobility,m09_s06_e04_positions_inc_AUG.txt,1,0,0.8886805,0.11131955
+Shoulder Mobility,m09_s02_e06_positions_inc_AUG.txt,1,0,0.698976,0.301024
+Rotary Stability,m08_s05_e01_positions_AUG.txt,0,0,0.54195386,0.4580461
+Shoulder Abduction,m10_s02_e08_positions_AUG.txt,0,0,0.6698919,0.33010814
+Standing Active Straight Leg Raise,m06_s09_e05_positions_inc.txt,1,1,0.0011987836,0.99880123
+Rotary Stability,m08_s08_e02_positions.txt,0,0,0.99622065,0.0037793324
+Inline Lunge,m03_s05_e07_positions.txt,0,1,0.0012532796,0.99874675
+Sit to Stand,m05_s04_e10_positions.txt,0,0,0.9982547,0.0017452317
+Sit to Stand,m05_s01_e05_positions_inc.txt,1,1,0.18666959,0.8133304
+Standing Active Straight Leg Raise,m06_s04_e10_positions.txt,0,0,0.99312216,0.0068778303
+Shoulder Mobility,m09_s03_e05_positions_inc_AUG.txt,1,1,0.0113417115,0.98865825
+Hurdle Step,m02_s10_e03_positions_AUG.txt,0,0,0.9933314,0.0066686496
+Shoulder Abduction,m10_s08_e08_positions_AUG.txt,0,0,0.8338806,0.16611943
+Shoulder Mobility,m09_s03_e10_positions_AUG.txt,0,0,0.73699236,0.2630076
+Standing Active Straight Leg Raise,m06_s02_e03_positions_inc_AUG.txt,1,1,0.003410757,0.9965893
+Standing Active Straight Leg Raise,m06_s03_e02_positions_AUG.txt,0,0,0.9655126,0.034487445
+Shoulder Abduction,m10_s05_e02_positions_AUG.txt,0,0,0.7906788,0.20932119
+Standing Active Straight Leg Raise,m06_s04_e08_positions_inc_AUG.txt,1,1,0.0019319354,0.99806803
+Rotary Stability,m08_s02_e05_positions_inc.txt,1,1,0.42077342,0.57922655
+Sit to Stand,m05_s03_e02_positions_inc_AUG.txt,1,1,1.8196679e-05,0.99998176
+Standing Active Straight Leg Raise,m06_s02_e06_positions_AUG.txt,0,1,0.09898908,0.90101093
+Trunk Stability Push-up,m07_s09_e06_positions.txt,0,0,0.7774506,0.22254941
+Shoulder Mobility,m09_s02_e05_positions.txt,0,1,0.26385608,0.7361439
+Deep Squat,m01_s10_e04_positions_AUG.txt,0,0,0.9993067,0.0006932925
+Inline Lunge,m03_s08_e07_positions_inc_AUG.txt,1,1,0.0047703655,0.9952296
+Sit to Stand,m05_s05_e02_positions.txt,0,0,0.99905175,0.00094821915
+Side Lunge,m04_s04_e08_positions_inc.txt,1,1,0.014295708,0.9857043
+Deep Squat,m01_s03_e02_positions_inc.txt,1,1,5.6386915e-07,0.9999994
+Shoulder Mobility,m09_s07_e02_positions_AUG.txt,0,0,0.8128718,0.18712814
+Shoulder Abduction,m10_s09_e07_positions_inc_AUG.txt,1,1,0.06664462,0.9333554
+Hurdle Step,m02_s04_e01_positions_inc.txt,1,1,0.09777789,0.90222216
+Side Lunge,m04_s03_e07_positions_inc.txt,1,1,0.00062089344,0.99937904
+Shoulder Mobility,m09_s08_e03_positions_inc.txt,1,0,0.88436246,0.11563747
+Rotary Stability,m08_s04_e02_positions_AUG.txt,0,0,0.7098827,0.29011735
+Sit to Stand,m05_s07_e04_positions_AUG.txt,0,0,0.9908477,0.009152322
+Shoulder Mobility,m09_s04_e07_positions_inc.txt,1,1,0.0015400316,0.99845994
+Side Lunge,m04_s01_e08_positions_AUG.txt,0,0,0.9900608,0.009939154
+Shoulder Abduction,m10_s01_e03_positions.txt,0,0,0.9218993,0.078100674
+Sit to Stand,m05_s04_e09_positions_inc_AUG.txt,1,1,1.8991672e-06,0.9999981
+Sit to Stand,m05_s02_e04_positions.txt,0,0,0.70373154,0.2962685
+Inline Lunge,m03_s01_e02_positions.txt,0,0,0.97367257,0.0263274
+Deep Squat,m01_s01_e01_positions_inc_AUG.txt,1,1,0.0003389966,0.99966097
+Shoulder Mobility,m09_s02_e03_positions_inc.txt,1,1,0.10662048,0.89337945
+Trunk Stability Push-up,m07_s02_e09_positions_inc.txt,1,0,0.7304204,0.26957956
+Shoulder Mobility,m09_s09_e02_positions.txt,0,0,0.9122699,0.08773018
+Rotary Stability,m08_s03_e10_positions_AUG.txt,0,0,0.6819607,0.31803927
+Shoulder Mobility,m09_s08_e07_positions.txt,0,0,0.8915685,0.108431585
+Rotary Stability,m08_s09_e05_positions_AUG.txt,0,0,0.9060174,0.09398261
+Hurdle Step,m02_s07_e02_positions_inc_AUG.txt,1,1,0.03246611,0.9675339
+Side Lunge,m04_s09_e08_positions_inc_AUG.txt,1,1,0.00021812889,0.9997819
+Standing Active Straight Leg Raise,m06_s01_e05_positions_inc.txt,1,1,0.048317757,0.95168227
+Trunk Stability Push-up,m07_s03_e03_positions_AUG.txt,0,0,0.84573996,0.15426005
+Shoulder Abduction,m10_s03_e10_positions_inc.txt,1,0,0.72709846,0.27290145
+Inline Lunge,m03_s03_e01_positions_AUG.txt,0,0,0.6680879,0.33191204
+Side Lunge,m04_s06_e04_positions.txt,0,0,0.9991146,0.0008853584
+Trunk Stability Push-up,m07_s05_e04_positions.txt,0,0,0.66452044,0.33547953
+Side Lunge,m04_s04_e09_positions_inc_AUG.txt,1,1,0.00010426451,0.9998957
+Inline Lunge,m03_s07_e06_positions_inc.txt,1,1,1.6303295e-05,0.99998367
+Trunk Stability Push-up,m07_s05_e06_positions.txt,0,0,0.6800021,0.3199979
+Side Lunge,m04_s07_e04_positions_inc_AUG.txt,1,1,0.01846898,0.981531
+Sit to Stand,m05_s05_e09_positions_inc.txt,1,1,0.016733393,0.9832666
+Standing Active Straight Leg Raise,m06_s09_e05_positions.txt,0,0,0.74152154,0.25847846
+Standing Active Straight Leg Raise,m06_s01_e02_positions_AUG.txt,0,1,0.09206788,0.9079321
+Shoulder Abduction,m10_s07_e05_positions.txt,0,0,0.9381031,0.061896842
+Deep Squat,m01_s08_e06_positions.txt,0,0,0.9995989,0.00040110594
+Shoulder Mobility,m09_s06_e05_positions_AUG.txt,0,0,0.6379983,0.3620017
+Standing Active Straight Leg Raise,m06_s02_e10_positions.txt,0,0,0.91835195,0.081648014
+Deep Squat,m01_s08_e10_positions_inc_AUG.txt,1,0,0.95933396,0.040666003
+Hurdle Step,m02_s10_e03_positions.txt,0,0,0.9929751,0.0070248814
+Shoulder Abduction,m10_s07_e01_positions_inc.txt,1,1,0.0041862554,0.9958138
+Standing Active Straight Leg Raise,m06_s06_e03_positions_AUG.txt,0,0,0.64829165,0.35170835
+Deep Squat,m01_s05_e03_positions_inc_AUG.txt,1,1,0.015183571,0.9848164
+Standing Active Straight Leg Raise,m06_s07_e03_positions.txt,0,0,0.99202913,0.0079709
+Shoulder Mobility,m09_s10_e02_positions_inc_AUG.txt,1,1,0.0030057388,0.99699426
+Rotary Stability,m08_s01_e07_positions.txt,0,0,0.99952424,0.00047582193
+Hurdle Step,m02_s04_e05_positions_AUG.txt,0,0,0.5325144,0.46748558
+Trunk Stability Push-up,m07_s04_e08_positions_inc_AUG.txt,1,0,0.52127576,0.4787243
+Hurdle Step,m02_s01_e04_positions_AUG.txt,0,1,0.026497908,0.9735021
+Deep Squat,m01_s05_e06_positions_AUG.txt,0,0,0.99844414,0.0015559361
+Sit to Stand,m05_s10_e04_positions_inc_AUG.txt,1,1,1.1902251e-06,0.9999988
+Side Lunge,m04_s10_e10_positions_inc_AUG.txt,1,1,0.00050954,0.9994904
+Trunk Stability Push-up,m07_s08_e02_positions_inc.txt,1,1,0.019308936,0.9806911
+Sit to Stand,m05_s04_e02_positions.txt,0,0,0.9991315,0.00086852536
+Trunk Stability Push-up,m07_s04_e10_positions_inc.txt,1,1,0.010186837,0.98981315
+Inline Lunge,m03_s02_e09_positions_AUG.txt,0,0,0.998403,0.0015970226
+Inline Lunge,m03_s05_e05_positions_inc_AUG.txt,1,1,2.017554e-06,0.999998
+Shoulder Abduction,m10_s08_e09_positions_inc.txt,1,1,0.0064158016,0.9935842
+Trunk Stability Push-up,m07_s03_e02_positions_AUG.txt,0,0,0.86265516,0.13734485
+Inline Lunge,m03_s10_e01_positions_inc.txt,1,1,0.023477618,0.9765223
+Side Lunge,m04_s10_e05_positions_inc.txt,1,1,0.0006128437,0.99938715
+Shoulder Mobility,m09_s04_e01_positions.txt,0,0,0.9036938,0.096306235
+Standing Active Straight Leg Raise,m06_s08_e09_positions_AUG.txt,0,0,0.99543935,0.0045606312
+Side Lunge,m04_s03_e07_positions_inc_AUG.txt,1,1,0.00024441103,0.99975556
+Deep Squat,m01_s06_e02_positions_AUG.txt,0,0,0.99739033,0.0026097284
+Trunk Stability Push-up,m07_s09_e08_positions_inc_AUG.txt,1,1,0.13374586,0.8662541
+Rotary Stability,m08_s09_e08_positions_inc_AUG.txt,1,1,0.017200124,0.9827999
+Hurdle Step,m02_s06_e08_positions_AUG.txt,0,0,0.99408686,0.005913163
+Shoulder Abduction,m10_s06_e07_positions_AUG.txt,0,0,0.75553054,0.24446948
+Side Lunge,m04_s05_e06_positions_AUG.txt,0,0,0.9603171,0.03968292
+Rotary Stability,m08_s06_e05_positions_AUG.txt,0,0,0.9789903,0.021009702
+Hurdle Step,m02_s08_e05_positions_inc_AUG.txt,1,1,0.0013578928,0.99864215
+Shoulder Abduction,m10_s09_e06_positions_inc_AUG.txt,1,0,0.8464714,0.15352862
+Trunk Stability Push-up,m07_s07_e10_positions_inc.txt,1,1,0.009076288,0.9909237
+Standing Active Straight Leg Raise,m06_s09_e10_positions_AUG.txt,0,0,0.75809085,0.24190916
+Rotary Stability,m08_s09_e10_positions_AUG.txt,0,0,0.8263067,0.17369327
+Shoulder Mobility,m09_s05_e07_positions_inc_AUG.txt,1,1,0.006796984,0.99320304
+Standing Active Straight Leg Raise,m06_s05_e02_positions_AUG.txt,0,1,0.014475635,0.98552436
+Trunk Stability Push-up,m07_s07_e02_positions_inc.txt,1,1,0.038916856,0.9610832
+Shoulder Mobility,m09_s02_e01_positions_AUG.txt,0,1,0.22628222,0.77371776
+Standing Active Straight Leg Raise,m06_s04_e09_positions_inc_AUG.txt,1,1,0.00633548,0.9936645
+Standing Active Straight Leg Raise,m06_s08_e07_positions_inc.txt,1,1,0.008503046,0.991497
+Deep Squat,m01_s07_e02_positions.txt,0,0,0.95264566,0.047354296
+Shoulder Mobility,m09_s10_e03_positions.txt,0,0,0.55219287,0.4478071
+Standing Active Straight Leg Raise,m06_s06_e08_positions.txt,0,0,0.8178097,0.18219024
+Side Lunge,m04_s03_e01_positions_inc_AUG.txt,1,1,3.083382e-05,0.9999691
+Standing Active Straight Leg Raise,m06_s02_e08_positions_inc_AUG.txt,1,1,0.0023751536,0.9976248
+Standing Active Straight Leg Raise,m06_s07_e02_positions_inc_AUG.txt,1,1,0.008715215,0.99128485
+Sit to Stand,m05_s08_e04_positions_inc.txt,1,0,0.7396435,0.26035643
+Trunk Stability Push-up,m07_s04_e07_positions_inc.txt,1,1,0.02048198,0.979518
+Shoulder Mobility,m09_s03_e10_positions_inc.txt,1,1,0.025815208,0.9741848
+Standing Active Straight Leg Raise,m06_s02_e07_positions_inc_AUG.txt,1,1,0.0029294523,0.99707055
+Rotary Stability,m08_s03_e01_positions.txt,0,1,0.005016307,0.9949837
+Shoulder Abduction,m10_s03_e09_positions_inc.txt,1,1,0.3388054,0.66119456
+Standing Active Straight Leg Raise,m06_s05_e03_positions_AUG.txt,0,1,0.4468556,0.5531444
+Shoulder Mobility,m09_s08_e02_positions_inc.txt,1,0,0.9083749,0.091625065
+Deep Squat,m01_s03_e07_positions_AUG.txt,0,0,0.99782205,0.002177994
+Shoulder Mobility,m09_s08_e04_positions_inc_AUG.txt,1,1,0.1291774,0.8708226
+Shoulder Abduction,m10_s09_e07_positions.txt,0,0,0.7178544,0.28214565
+Side Lunge,m04_s07_e09_positions_AUG.txt,0,0,0.90967715,0.090322785
+Standing Active Straight Leg Raise,m06_s08_e06_positions_AUG.txt,0,1,0.03927991,0.96072006
+Standing Active Straight Leg Raise,m06_s05_e04_positions_AUG.txt,0,0,0.99727577,0.0027242193
+Hurdle Step,m02_s01_e01_positions.txt,0,0,0.84177226,0.15822774
+Shoulder Abduction,m10_s06_e08_positions_inc.txt,1,1,0.033025105,0.9669749
+Inline Lunge,m03_s09_e08_positions_inc.txt,1,1,0.020635715,0.97936434
+Hurdle Step,m02_s06_e06_positions_inc.txt,1,1,0.27123526,0.7287647
+Inline Lunge,m03_s08_e01_positions.txt,0,0,0.9980196,0.0019804179
+Deep Squat,m01_s01_e05_positions.txt,0,0,0.9988146,0.001185464
+Side Lunge,m04_s06_e02_positions_inc_AUG.txt,1,1,0.0011927753,0.9988072
+Hurdle Step,m02_s01_e10_positions_AUG.txt,0,0,0.95834965,0.041650344
+Standing Active Straight Leg Raise,m06_s06_e08_positions_AUG.txt,0,0,0.8135019,0.18649809
+Trunk Stability Push-up,m07_s10_e09_positions.txt,0,0,0.76971596,0.23028407
+Inline Lunge,m03_s03_e01_positions_inc.txt,1,1,0.00024924774,0.9997508
+Shoulder Mobility,m09_s08_e01_positions_inc.txt,1,0,0.8758599,0.12414002
+Hurdle Step,m02_s05_e04_positions_inc.txt,1,1,6.576049e-06,0.99999344
+Rotary Stability,m08_s02_e07_positions.txt,0,0,0.9912828,0.008717184
+Shoulder Mobility,m09_s01_e09_positions_AUG.txt,0,0,0.80194104,0.19805892
+Side Lunge,m04_s01_e01_positions_inc_AUG.txt,1,1,0.0223665,0.97763354
+Side Lunge,m04_s05_e02_positions.txt,0,0,0.9182409,0.08175916
+Shoulder Abduction,m10_s08_e06_positions_inc_AUG.txt,1,1,0.0084303105,0.9915697
+Sit to Stand,m05_s10_e08_positions_AUG.txt,0,0,0.96725035,0.032749657
+Hurdle Step,m02_s10_e09_positions_inc.txt,1,1,0.015332796,0.9846672
+Hurdle Step,m02_s04_e05_positions_inc_AUG.txt,1,1,0.0009954358,0.99900454
+Rotary Stability,m08_s05_e06_positions_inc.txt,1,1,0.17403993,0.82596004
+Trunk Stability Push-up,m07_s02_e02_positions.txt,0,0,0.7132319,0.28676808
+Deep Squat,m01_s05_e08_positions_AUG.txt,0,0,0.9766322,0.023367886
+Shoulder Abduction,m10_s10_e10_positions_inc.txt,1,1,0.04115119,0.95884883
+Standing Active Straight Leg Raise,m06_s07_e07_positions_inc_AUG.txt,1,1,0.0018790604,0.99812096
+Shoulder Abduction,m10_s02_e09_positions_inc.txt,1,1,0.077898726,0.92210126
+Hurdle Step,m02_s05_e04_positions_inc_AUG.txt,1,1,7.642652e-06,0.9999924
+Side Lunge,m04_s08_e10_positions_inc_AUG.txt,1,1,0.14144334,0.8585567
+Side Lunge,m04_s03_e04_positions_inc.txt,1,0,0.9703985,0.02960143
+Standing Active Straight Leg Raise,m06_s02_e09_positions_inc_AUG.txt,1,1,0.0026525764,0.99734735
+Inline Lunge,m03_s03_e07_positions.txt,0,0,0.9974915,0.0025085532
+Sit to Stand,m05_s04_e08_positions_inc_AUG.txt,1,1,2.9587636e-05,0.99997044
+Shoulder Mobility,m09_s05_e07_positions_inc.txt,1,1,0.00863741,0.99136263
+Inline Lunge,m03_s09_e03_positions_AUG.txt,0,0,0.9435044,0.056495626
+Hurdle Step,m02_s08_e02_positions_inc.txt,1,1,0.0015020919,0.99849796
+Trunk Stability Push-up,m07_s08_e06_positions_inc.txt,1,1,0.001973344,0.99802667
+Shoulder Abduction,m10_s05_e06_positions_inc_AUG.txt,1,1,0.0072045783,0.9927954
+Trunk Stability Push-up,m07_s04_e06_positions_inc.txt,1,1,0.053126853,0.9468732
+Shoulder Abduction,m10_s02_e04_positions_inc_AUG.txt,1,1,0.0025221657,0.9974778
+Sit to Stand,m05_s05_e03_positions.txt,0,0,0.9973304,0.0026695558
+Shoulder Mobility,m09_s04_e09_positions.txt,0,0,0.8217636,0.1782364
+Hurdle Step,m02_s02_e03_positions_AUG.txt,0,0,0.9944517,0.0055483175
+Shoulder Mobility,m09_s07_e06_positions.txt,0,0,0.7522561,0.24774386
+Trunk Stability Push-up,m07_s06_e07_positions_inc_AUG.txt,1,1,0.003013336,0.9969867
+Hurdle Step,m02_s09_e08_positions_inc.txt,1,1,0.0020809337,0.997919
+Standing Active Straight Leg Raise,m06_s05_e10_positions_inc_AUG.txt,1,1,0.0025993998,0.99740064
+Shoulder Abduction,m10_s09_e01_positions_inc_AUG.txt,1,1,0.01880975,0.9811903
+Side Lunge,m04_s06_e09_positions_inc.txt,1,1,0.001868231,0.9981318
+Sit to Stand,m05_s03_e10_positions_AUG.txt,0,0,0.99851006,0.0014899757
+Trunk Stability Push-up,m07_s06_e05_positions_inc_AUG.txt,1,0,0.7537197,0.2462803
+Sit to Stand,m05_s07_e01_positions_inc.txt,1,1,0.0016722596,0.9983278
+Hurdle Step,m02_s08_e02_positions_AUG.txt,0,0,0.9994727,0.0005273105
+Trunk Stability Push-up,m07_s02_e03_positions_inc_AUG.txt,1,1,0.10225393,0.89774615
+Side Lunge,m04_s03_e03_positions_inc.txt,1,1,2.1548028e-07,0.99999976
+Standing Active Straight Leg Raise,m06_s10_e08_positions_AUG.txt,0,0,0.99789846,0.002101482
+Side Lunge,m04_s02_e03_positions.txt,0,0,0.98108554,0.018914485
+Shoulder Mobility,m09_s10_e08_positions.txt,0,0,0.95605457,0.043945517
+Sit to Stand,m05_s07_e08_positions.txt,0,0,0.99729425,0.0027057752
+Trunk Stability Push-up,m07_s04_e09_positions_inc_AUG.txt,1,1,0.0031107187,0.9968893
+Rotary Stability,m08_s02_e02_positions_AUG.txt,0,0,0.98677653,0.01322343
+Trunk Stability Push-up,m07_s06_e10_positions_inc_AUG.txt,1,1,0.0068535167,0.9931465
+Side Lunge,m04_s08_e08_positions.txt,0,0,0.9909053,0.009094653
+Shoulder Mobility,m09_s01_e03_positions_inc_AUG.txt,1,0,0.73424715,0.2657528
+Shoulder Mobility,m09_s07_e08_positions_AUG.txt,0,0,0.9511739,0.04882611
+Standing Active Straight Leg Raise,m06_s02_e08_positions.txt,0,0,0.92975867,0.07024134
+Shoulder Abduction,m10_s01_e08_positions_inc_AUG.txt,1,1,0.0027266159,0.9972734
+Hurdle Step,m02_s09_e02_positions_inc_AUG.txt,1,1,0.009562171,0.9904378
+Inline Lunge,m03_s03_e10_positions_AUG.txt,0,0,0.9927303,0.007269702
+Hurdle Step,m02_s03_e07_positions.txt,0,1,0.0032553538,0.99674463
+Standing Active Straight Leg Raise,m06_s02_e03_positions_inc.txt,1,1,0.0067747636,0.9932253
+Shoulder Mobility,m09_s05_e05_positions_inc.txt,1,1,0.051146787,0.9488532
+Side Lunge,m04_s03_e01_positions_AUG.txt,0,0,0.9999682,3.183517e-05
+Standing Active Straight Leg Raise,m06_s01_e02_positions_inc_AUG.txt,1,1,0.03862357,0.96137637
+Inline Lunge,m03_s07_e03_positions.txt,0,0,0.9995443,0.0004556339
+Deep Squat,m01_s10_e04_positions.txt,0,0,0.99928904,0.0007109031
+Shoulder Mobility,m09_s02_e03_positions_AUG.txt,0,1,0.08959992,0.91040003
+Standing Active Straight Leg Raise,m06_s09_e07_positions.txt,0,0,0.73125994,0.26874006
+Side Lunge,m04_s09_e03_positions_inc.txt,1,1,0.0028026097,0.9971974
+Shoulder Mobility,m09_s07_e06_positions_inc_AUG.txt,1,1,0.012841405,0.9871586
+Shoulder Abduction,m10_s06_e05_positions_inc.txt,1,0,0.6960329,0.30396706
+Deep Squat,m01_s10_e05_positions_AUG.txt,0,0,0.9992077,0.0007923367
+Hurdle Step,m02_s05_e05_positions.txt,0,0,0.9954684,0.0045316117
+Sit to Stand,m05_s05_e10_positions_AUG.txt,0,0,0.99958366,0.0004162918
+Deep Squat,m01_s06_e01_positions_inc_AUG.txt,1,1,1.5815225e-05,0.99998415
+Deep Squat,m01_s09_e01_positions_AUG.txt,0,0,0.83477175,0.16522823
+Shoulder Abduction,m10_s08_e08_positions_inc_AUG.txt,1,1,0.0012111103,0.9987889
+Rotary Stability,m08_s08_e02_positions_inc_AUG.txt,1,1,0.0017538026,0.9982462
+Side Lunge,m04_s05_e09_positions_AUG.txt,0,0,0.97935075,0.020649308
+Sit to Stand,m05_s01_e10_positions_inc.txt,1,1,0.0028472268,0.9971528
+Shoulder Abduction,m10_s05_e01_positions.txt,0,0,0.6374559,0.3625442
+Standing Active Straight Leg Raise,m06_s08_e02_positions_inc.txt,1,0,0.9194603,0.080539696
+Trunk Stability Push-up,m07_s02_e10_positions_AUG.txt,0,0,0.77893686,0.22106312
+Sit to Stand,m05_s07_e07_positions_AUG.txt,0,0,0.9966376,0.0033623478
+Inline Lunge,m03_s05_e07_positions_inc_AUG.txt,1,1,3.6816557e-05,0.99996316
+Inline Lunge,m03_s06_e06_positions_inc.txt,1,1,0.0004970095,0.999503
+Rotary Stability,m08_s02_e06_positions_inc.txt,1,1,0.18720862,0.81279135
+Rotary Stability,m08_s06_e10_positions_inc_AUG.txt,1,1,0.009591947,0.9904081
+Hurdle Step,m02_s01_e04_positions.txt,0,1,0.0373358,0.96266425
+Hurdle Step,m02_s05_e01_positions_inc_AUG.txt,1,1,0.04824013,0.9517599
+Deep Squat,m01_s05_e10_positions.txt,0,0,0.97832686,0.021673087
+Inline Lunge,m03_s07_e01_positions_inc.txt,1,1,0.0013670828,0.99863285
+Rotary Stability,m08_s10_e08_positions.txt,0,0,0.98916924,0.01083082
+Shoulder Mobility,m09_s09_e06_positions_inc.txt,1,1,0.10069716,0.89930284
+Standing Active Straight Leg Raise,m06_s06_e06_positions_inc_AUG.txt,1,1,0.024704706,0.97529525
+Standing Active Straight Leg Raise,m06_s03_e08_positions_AUG.txt,0,0,0.93747365,0.062526375
+Shoulder Abduction,m10_s02_e01_positions_inc_AUG.txt,1,1,0.015481255,0.98451877
+Deep Squat,m01_s02_e09_positions_AUG.txt,0,0,0.99428755,0.005712472
+Standing Active Straight Leg Raise,m06_s09_e02_positions_inc_AUG.txt,1,1,0.0020881023,0.9979119
+Inline Lunge,m03_s02_e04_positions_inc.txt,1,1,0.0022392129,0.9977608
+Rotary Stability,m08_s10_e09_positions_inc.txt,1,1,0.022922114,0.97707784
+Rotary Stability,m08_s01_e10_positions_inc_AUG.txt,1,1,0.010836533,0.9891635
+Sit to Stand,m05_s01_e05_positions_AUG.txt,0,0,0.6992052,0.30079475
+Rotary Stability,m08_s02_e05_positions_inc_AUG.txt,1,1,0.13493834,0.86506164
+Shoulder Abduction,m10_s09_e08_positions_AUG.txt,0,0,0.72869724,0.27130273
+Side Lunge,m04_s09_e09_positions_inc.txt,1,1,0.0011543134,0.9988457
+Standing Active Straight Leg Raise,m06_s09_e09_positions.txt,0,1,0.3650053,0.6349947
+Side Lunge,m04_s05_e01_positions_inc.txt,1,1,0.0009949494,0.999005
+Sit to Stand,m05_s10_e03_positions.txt,0,0,0.9996112,0.00038880968
+Side Lunge,m04_s03_e02_positions_inc_AUG.txt,1,1,0.0034882075,0.99651176
+Side Lunge,m04_s09_e06_positions_AUG.txt,0,0,0.9965939,0.0034060872
+Deep Squat,m01_s02_e01_positions_AUG.txt,0,0,0.8675607,0.1324393
+Deep Squat,m01_s07_e05_positions_inc.txt,1,1,0.10398674,0.89601326
+Rotary Stability,m08_s02_e04_positions_AUG.txt,0,0,0.9652954,0.034704644
+Rotary Stability,m08_s09_e09_positions.txt,0,0,0.96117765,0.03882236
+Rotary Stability,m08_s04_e01_positions_inc_AUG.txt,1,1,0.0075678704,0.9924321
+Hurdle Step,m02_s06_e06_positions_inc_AUG.txt,1,1,0.28443047,0.7155696
+Side Lunge,m04_s05_e08_positions.txt,0,0,0.9294959,0.07050417
+Sit to Stand,m05_s09_e02_positions_inc.txt,1,1,0.00026614653,0.99973387
+Side Lunge,m04_s09_e05_positions_AUG.txt,0,0,0.9791946,0.020805405
+Shoulder Mobility,m09_s01_e07_positions.txt,0,0,0.7781925,0.22180745
+Standing Active Straight Leg Raise,m06_s10_e09_positions.txt,0,0,0.9927946,0.0072054304
+Side Lunge,m04_s03_e09_positions.txt,0,0,0.999156,0.0008440068
+Standing Active Straight Leg Raise,m06_s05_e07_positions.txt,0,0,0.9983176,0.0016823825
+Sit to Stand,m05_s02_e06_positions.txt,0,1,0.25351834,0.7464816
+Shoulder Mobility,m09_s09_e06_positions_AUG.txt,0,1,0.028077405,0.97192264
+Shoulder Abduction,m10_s04_e10_positions.txt,0,0,0.9425889,0.057411008
+Side Lunge,m04_s08_e04_positions_inc_AUG.txt,1,0,0.6766861,0.32331398
+Standing Active Straight Leg Raise,m06_s05_e10_positions.txt,0,0,0.9935974,0.006402598
+Standing Active Straight Leg Raise,m06_s10_e03_positions_inc.txt,1,1,0.029536422,0.97046363
+Sit to Stand,m05_s04_e07_positions_inc_AUG.txt,1,1,4.1813504e-07,0.9999995
+Shoulder Abduction,m10_s08_e01_positions_inc_AUG.txt,1,1,0.013340552,0.9866594
+Trunk Stability Push-up,m07_s04_e02_positions_inc_AUG.txt,1,1,0.12002811,0.87997186
+Standing Active Straight Leg Raise,m06_s02_e07_positions_AUG.txt,0,0,0.9322063,0.0677938
+Inline Lunge,m03_s03_e07_positions_inc_AUG.txt,1,1,0.0056050383,0.994395
+Hurdle Step,m02_s09_e10_positions.txt,0,0,0.83577114,0.16422892
+Deep Squat,m01_s03_e01_positions.txt,0,0,0.9995789,0.00042113988
+Rotary Stability,m08_s08_e03_positions_inc_AUG.txt,1,1,0.02030723,0.9796928
+Standing Active Straight Leg Raise,m06_s04_e10_positions_inc.txt,1,1,0.0025197505,0.9974802
+Standing Active Straight Leg Raise,m06_s06_e03_positions.txt,0,0,0.6518018,0.34819818
+Hurdle Step,m02_s10_e06_positions_AUG.txt,0,0,0.9939883,0.006011708
+Deep Squat,m01_s02_e01_positions.txt,0,0,0.92385083,0.076149225
+Shoulder Mobility,m09_s03_e03_positions_AUG.txt,0,0,0.6487805,0.35121948
+Trunk Stability Push-up,m07_s07_e03_positions_AUG.txt,0,0,0.9747321,0.02526786
+Inline Lunge,m03_s02_e03_positions_inc.txt,1,1,0.11845864,0.8815413
+Trunk Stability Push-up,m07_s01_e05_positions_inc_AUG.txt,1,0,0.6808372,0.31916282
+Deep Squat,m01_s02_e04_positions.txt,0,1,0.13927983,0.86072016
+Trunk Stability Push-up,m07_s02_e02_positions_AUG.txt,0,0,0.5860396,0.41396046
+Shoulder Mobility,m09_s07_e02_positions.txt,0,0,0.844805,0.15519498
+Deep Squat,m01_s05_e05_positions_inc_AUG.txt,1,1,0.00056394265,0.9994361
