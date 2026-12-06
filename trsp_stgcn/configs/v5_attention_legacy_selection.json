@@ -1,0 +1,17 @@
+{
+  "name": "v5_attention_legacy_selection",
+  "epochs": 100,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_selection": "test_f1_legacy",
+  "features": "9d",
+  "loss": "focal",
+  "use_attention": true,
+  "eval_every": 10,
+  "focal_legacy": true
+}

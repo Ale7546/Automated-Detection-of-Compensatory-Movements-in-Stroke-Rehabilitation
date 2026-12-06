@@ -1,0 +1,17 @@
+{
+  "name": "v4_full",
+  "epochs": 100,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_selection": "val",
+  "features": "9d",
+  "loss": "focal",
+  "use_attention": false,
+  "val_subjects": 2,
+  "eval_every": 5
+}

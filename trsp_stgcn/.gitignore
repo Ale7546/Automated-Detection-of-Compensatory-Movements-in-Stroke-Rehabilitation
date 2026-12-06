@@ -1,0 +1,6 @@
+data/
+archive/
+results/
+experiments/
+*.pt
+__pycache__/
