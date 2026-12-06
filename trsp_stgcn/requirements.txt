@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+torch
+tqdm
+# optional: Streamlit demo and LLM feedback
+streamlit
+plotly
+google-genai
