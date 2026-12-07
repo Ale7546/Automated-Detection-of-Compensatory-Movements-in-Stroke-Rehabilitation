@@ -135,7 +135,7 @@ IRDS_GESTURES = {
     6: "ShoulderForwardElevation", 7: "SideTap_L", 8: "SideTap_R",
 }
 IRDS_NAME = re.compile(
-    r"^(?P<subject>\d+)_(?P<date>\d+)_(?P<gesture>\d+)_(?P<rep>\d+)_(?P<correct>\d+)_(?P<position>[A-Za-z]+)$")
+    r"^(?P<subject>\d+)_(?P<date>\d+)_(?P<gesture>\d+)_(?P<rep>\d+)_(?P<correct>\d+)_(?P<position>[A-Za-z-]+)$")
 IRDS_EXCLUDE = {"217"}   # stopped mid-recording; excluded by the dataset authors
 
 
@@ -169,10 +169,17 @@ def read_irds_file(path):
 
 
 def find_irds_files(root):
+    """
+    SkeletonData.zip has RawData/ and Simplified/ with the same 2,589 names.
+    Only Simplified/ is read (one line per frame, 75 numbers); RawData/ lines
+    hold "(JointName,Tracked,x,y,z,u,v)" groups plus a timestamp.
+    """
     files = []
     for ext in ("txt", "csv"):
         files += glob.glob(os.path.join(root, "**", f"*.{ext}"), recursive=True)
-    return sorted(f for f in files if parse_irds_name(f))
+    files = [f for f in files if parse_irds_name(f)]
+    simplified = [f for f in files if "simplified" in f.replace("\\", "/").lower()]
+    return sorted(simplified or [f for f in files if "rawdata" not in f.lower()])
 
 
 def load_irds(root, short="pad", keep_unlabelled=False, exclude=IRDS_EXCLUDE):

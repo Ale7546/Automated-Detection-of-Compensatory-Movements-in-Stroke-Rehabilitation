@@ -94,6 +94,7 @@ def test_irds_name_parsing():
     assert m["correct_label"] == 1 and m["incorrect"] == 0 and m["position"] == "stand"
     m = ed.parse_irds_name("205_3_6_2_2_chair.txt")
     assert m["group"] == "patient" and m["incorrect"] == 1
+    assert ed.parse_irds_name("214_18_0_1_2_Stand-frame.txt")["position"] == "stand-frame"
     assert ed.parse_irds_name("readme.txt") is None
 
 
@@ -102,6 +103,10 @@ def test_irds_name_parsing():
 def irds_root(tmp_path):
     d = tmp_path / "SkeletonData" / "Simplified"
     d.mkdir(parents=True)
+    raw = tmp_path / "SkeletonData" / "RawData"            # same names, other format: ignored
+    raw.mkdir(parents=True)
+    (raw / "101_1_0_1_1_stand.txt").write_text(
+        "Version0.1\n35578,4,4113," + ",".join(["(SpineBase,Tracked,1,2,3,4,5)"] * 25) + "\n")
     write_irds(d / "101_1_0_1_1_stand.txt", skeleton(90, seed=1))
     write_irds(d / "205_2_3_1_2_chair.txt", skeleton(45, seed=2), header=False)
     write_irds(d / "205_2_3_2_3_chair.txt", skeleton(80, seed=3))       # label 3: dropped

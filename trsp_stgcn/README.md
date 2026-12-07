@@ -126,3 +126,16 @@ python -m pytest trsp_stgcn/tests/test_external_datasets.py
 Output per dataset: `X_9d.npy` (N, 64, 25, 9), `subjects.npy`, `windows.csv` and
 `recordings.csv` (labels / scores per window and per recording), `skipped.csv`.
 IRDS subject 217 (stopped mid-recording) and label-3 files are left out, as in the IRDS paper.
+
+**Checked on the real IRDS download (2026-12-07):** 2,516 recordings / 6,495 windows from 29 subjects
+(healthy: 1,399 correct + 7 incorrect; patients: 596 correct + 514 incorrect), 0 NaN; 61 files of
+subject 217 and 12 label-3 files skipped (2,516 + 61 = the paper's 2,577). Half the repetitions are
+shorter than 64 frames (median 63), so 1,263 windows are edge-padded. Axes match TRSP
+(+X left→right shoulder, +Y up). Body proportions don't: SpineBase→SpineShoulder is 1.43 shoulder
+widths in IRDS vs 1.16 in TRSP, so TRSP's skeleton is wider relative to its spine. Keep this in mind
+when reading external results (msgcn's spine-length scaling doesn't remove it).
+
+**KIMORE Kaggle mirror (`cpm121/ex-kimore-dataset-full`) is not usable for the paper:** it is one
+pickle of 5 DataFrames (one per exercise) with joint arrays and a 0-1 normalised `cTS` only, no
+subject IDs or groups (so no stroke subset), and the same `cTS` list on exercises with different
+row counts (75-77), so scores look misaligned. Use the original KIMORE folders.
