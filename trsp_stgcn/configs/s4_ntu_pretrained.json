@@ -1,0 +1,43 @@
+{
+  "name": "s4_ntu_pretrained",
+  "_note": "Step-2 screen 4: s3 initialised from NTU RGB+D 60 pretraining (pretrain_ntu.py with the same streams/fusion/graph), backbone at 0.1x lr. Edit 'pretrained' to the .pt path.",
+  "model": "msgcn",
+  "streams": [
+    "joint",
+    "bone",
+    "joint_motion",
+    "bone_motion"
+  ],
+  "fusion": "mib",
+  "graph": "spatial",
+  "adaptive_graph": true,
+  "head": "class_attn",
+  "scale_norm": true,
+  "online_augment": {
+    "p_correct": 0.5,
+    "p_minority": 1.0,
+    "rot_deg": [
+      5,
+      15,
+      5
+    ],
+    "scale": 0.1,
+    "jitter": 0.01,
+    "time_crop": 0.85
+  },
+  "loss": "ce",
+  "class_weights": null,
+  "label_smoothing": 0.1,
+  "balanced_sampler": true,
+  "val_bias_tuning": true,
+  "epochs": 100,
+  "seeds": [
+    0
+  ],
+  "model_selection": "val",
+  "val_subjects": 2,
+  "eval_every": 5,
+  "amp": true,
+  "pretrained": "ntu_pretrain/msgcn_ntu60.pt",
+  "backbone_lr_mult": 0.1
+}
