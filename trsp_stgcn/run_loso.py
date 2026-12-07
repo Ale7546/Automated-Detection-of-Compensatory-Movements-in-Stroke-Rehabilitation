@@ -52,6 +52,8 @@ sys.path.insert(0, HERE)
 
 from src.augment import augment_minority_classes  # noqa: E402
 from src.dataset import RehabDataset               # noqa: E402
+from src.msgcn import (MSGCN, BatchAugment, load_pretrained,  # noqa: E402
+                       prepare_positions)
 from src.stgcn import STGCN                        # noqa: E402
 from src.utils import CLASS_NAMES                  # noqa: E402
 
@@ -88,6 +90,27 @@ DEFAULTS = {
     "val_subjects": 2,           # one healthy (H*) + one patient (P*) when possible
     "eval_every": 5,
     "seeds": [0, 1, 2, 3, 4],
+    # ── Step-2 model options (only used when "model" is "msgcn") ──────────
+    # "stgcn" = original single-stream ST-GCN on the 6d/9d feature files (V1-V6).
+    # "msgcn" = multi-stream ST-GCN (src/msgcn.py) built from joint positions.
+    "model": "stgcn",
+    "streams": ["joint", "bone", "joint_motion", "bone_motion"],
+    "fusion": "mib",             # "early" | "mib" | "late"
+    "graph": "spatial",          # "uniform" | "spatial"
+    "adaptive_graph": True,
+    "head": "gap",               # "gap" | "class_attn"
+    "scale_norm": True,
+    "view_align": "none",        # "none" | "hips"
+    # on-the-fly GPU augmentation, e.g. {"p_correct": 0.5, "p_minority": 1.0}
+    # (other keys: rot_deg, scale, jitter, time_crop); null/false = off
+    "online_augment": None,
+    "label_smoothing": 0.0,      # weighted_ce only
+    # tune one additive logit bias per class on the validation subjects
+    # (maximise val macro-F1), then apply it to the test subject
+    "val_bias_tuning": False,
+    "pretrained": None,          # path to NTU-pretrained weights (pretrain_ntu.py)
+    "backbone_lr_mult": 1.0,     # lr multiplier for pretrained layers
+    "amp": False,                # mixed precision on CUDA
 }
 
 
@@ -163,21 +186,24 @@ def make_loader(X, y, cfg, generator):
 
 # ── Train + evaluate one fold ─────────────────────────────────────────────────
 @torch.no_grad()
-def predict(model, loader, device, with_attention):
+def predict(model, loader, device, with_maps):
+    """Returns class probabilities and a dict of attention maps (may be empty)."""
     model.eval()
-    probs, a1s, a2s = [], [], []
+    probs, maps = [], {}
     for X_b, _ in loader:
         X_b = X_b.to(device)
-        if with_attention:
+        if with_maps and hasattr(model, "forward_with_maps"):
+            logits, ca = model.forward_with_maps(X_b)
+            if ca is not None:
+                maps.setdefault("class_attn", []).append(ca.float().cpu().numpy())
+        elif with_maps:
             logits, a1, a2 = model.forward_with_attention(X_b)
-            a1s.append(a1.cpu().numpy())
-            a2s.append(a2.cpu().numpy())
+            maps.setdefault("attn_block1", []).append(a1.cpu().numpy())
+            maps.setdefault("attn_block2", []).append(a2.cpu().numpy())
         else:
             logits = model(X_b)
-        probs.append(torch.softmax(logits, dim=1).cpu().numpy())
-    probs = np.concatenate(probs)
-    attn = (np.concatenate(a1s), np.concatenate(a2s)) if with_attention else (None, None)
-    return probs, attn
+        probs.append(torch.softmax(logits.float(), dim=1).cpu().numpy())
+    return np.concatenate(probs), {k: np.concatenate(v) for k, v in maps.items()}
 
 
 def pick_val_subjects(train_subjects, n, seed):
@@ -195,6 +221,39 @@ def pick_val_subjects(train_subjects, n, seed):
     return picked
 
 
+def build_model(cfg, in_channels):
+    if cfg["model"] == "msgcn":
+        return MSGCN(num_classes=NUM_CLASSES, streams=cfg["streams"], fusion=cfg["fusion"],
+                     partition=cfg["graph"], adaptive=cfg["adaptive_graph"],
+                     head=cfg["head"], dropout=cfg["dropout"])
+    return STGCN(in_channels=in_channels, num_classes=NUM_CLASSES,
+                 dropout=cfg["dropout"], use_attention=cfg["use_attention"])
+
+
+def tune_bias(probs, y, grid=np.arange(-3.0, 3.01, 0.1), passes=3):
+    """Per-class additive log-prob bias maximising macro-F1 on (probs, y).
+    Classes absent from y keep bias 0. Coordinate ascent, ties keep 0."""
+    lp = np.log(np.clip(probs, 1e-8, 1.0))
+    b = np.zeros(probs.shape[1])
+    present = set(np.unique(y).tolist())
+
+    def score(bb):
+        return f1_score(y, (lp + bb).argmax(1), labels=LABELS, average="macro",
+                        zero_division=0)
+    best = score(b)
+    for _ in range(passes):
+        for k in range(1, probs.shape[1]):        # class 0 is the reference
+            if k not in present:
+                continue
+            for v in grid:
+                bb = b.copy()
+                bb[k] = v
+                sc = score(bb)
+                if sc > best + 1e-9 or (abs(sc - best) <= 1e-9 and abs(v) < abs(b[k])):
+                    best, b = sc, bb
+    return b, best
+
+
 def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None):
     set_seed(seed)
     if cfg["augment"]:
@@ -205,20 +264,35 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
     test_loader = DataLoader(RehabDataset(X_te, y_te), batch_size=cfg["batch_size"],
                              shuffle=False)
 
-    model = STGCN(in_channels=X_tr.shape[-1], num_classes=NUM_CLASSES,
-                  dropout=cfg["dropout"], use_attention=cfg["use_attention"]).to(device)
-    w = torch.tensor(cfg["class_weights"], dtype=torch.float32, device=device)
+    model = build_model(cfg, X_tr.shape[-1]).to(device)
+    params = [{"params": model.parameters()}]
+    if cfg["pretrained"]:
+        n, tot = load_pretrained(model, cfg["pretrained"])
+        print(f"    loaded {n}/{tot} pretrained backbone tensors")
+        head = [p for k, p in model.named_parameters() if k.startswith("heads.")]
+        body = [p for k, p in model.named_parameters() if not k.startswith("heads.")]
+        params = [{"params": body, "lr": cfg["lr"] * cfg["backbone_lr_mult"]},
+                  {"params": head}]
+    w = (torch.tensor(cfg["class_weights"], dtype=torch.float32, device=device)
+         if cfg["class_weights"] else None)
     criterion = (FocalLoss(cfg["focal_gamma"], w, cfg["focal_legacy"]) if cfg["loss"] == "focal"
-                 else nn.CrossEntropyLoss(weight=w))
-    opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"],
-                           weight_decay=cfg["weight_decay"])
+                 else nn.CrossEntropyLoss(weight=w, label_smoothing=cfg["label_smoothing"]))
+    opt = torch.optim.Adam(params, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"],
                                                        eta_min=cfg["eta_min"])
+    aug = BatchAugment(**cfg["online_augment"]) if cfg["online_augment"] else None
+    use_amp = bool(cfg["amp"]) and device.type == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    multi = cfg["model"] == "msgcn"
+    with_maps = multi or cfg["use_attention"]
 
     sel = cfg["model_selection"]
+    val_loader = None
+    if X_val is not None:
+        val_loader = DataLoader(RehabDataset(X_val, y_val), batch_size=cfg["batch_size"],
+                                shuffle=False)
     if sel == "val":
-        sel_loader, sel_y = DataLoader(RehabDataset(X_val, y_val),
-                                       batch_size=cfg["batch_size"], shuffle=False), y_val
+        sel_loader, sel_y = val_loader, y_val
     elif sel == "test_f1_legacy":
         sel_loader, sel_y = test_loader, y_te
     best_f1, best_state, best_epoch = -1.0, None, cfg["epochs"]
@@ -226,12 +300,18 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
         model.train()
         for X_b, y_b in train_loader:
             X_b, y_b = X_b.to(device), y_b.to(device)
+            if aug is not None:
+                X_b = aug(X_b, y_b)
             opt.zero_grad()
-            loss = criterion(model(X_b), y_b)
-            loss.backward()
+            with torch.autocast("cuda", enabled=use_amp):
+                outs = model.stream_logits(X_b) if multi else [model(X_b)]
+                loss = sum(criterion(o.float(), y_b) for o in outs)
+            scaler.scale(loss).backward()
             if cfg["grad_clip"]:
+                scaler.unscale_(opt)
                 nn.utils.clip_grad_norm_(model.parameters(), cfg["grad_clip"])
-            opt.step()
+            scaler.step(opt)
+            scaler.update()
         sched.step()
         if sel != "last" and ((epoch + 1) % cfg["eval_every"] == 0
                               or epoch == 0 or epoch + 1 == cfg["epochs"]):
@@ -244,8 +324,17 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
     if sel != "last" and best_state is not None:
         model.load_state_dict(best_state)
 
-    probs, (a1, a2) = predict(model, test_loader, device, cfg["use_attention"])
-    return probs, a1, a2, best_epoch
+    probs, maps = predict(model, test_loader, device, with_maps)
+    extra = dict(maps)
+    bias = np.zeros(NUM_CLASSES)
+    if val_loader is not None:
+        vp, _ = predict(model, val_loader, device, False)
+        extra["val_probs"], extra["val_y"] = vp, y_val
+        if cfg["val_bias_tuning"]:
+            bias, _ = tune_bias(vp, y_val)
+    extra["bias"] = bias
+    y_pred = (np.log(np.clip(probs, 1e-8, 1.0)) + bias).argmax(1)
+    return probs, y_pred, extra, best_epoch
 
 
 # ── Metrics helpers ───────────────────────────────────────────────────────────
@@ -320,7 +409,13 @@ def plot_confusion(cm, path, title):
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
-def load_data(data_dir, features):
+def load_data(data_dir, features, cfg=None):
+    if cfg is not None and cfg["model"] == "msgcn":
+        # positions only; every stream is rebuilt from them inside the model
+        X, y, s = load_data(data_dir, "9d" if os.path.exists(
+            os.path.join(data_dir, "X_9d.npy")) else "6d")
+        X = prepare_positions(X[..., :3], cfg["scale_norm"], cfg["view_align"])
+        return X, y, s
     if features == "9d":
         x_path = os.path.join(data_dir, "X_9d.npy")
     else:
@@ -345,6 +440,7 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="*")
     ap.add_argument("--subjects", nargs="*", help="only run these held-out subjects")
     ap.add_argument("--epochs", type=int, help="override epochs (smoke tests)")
+    ap.add_argument("--pretrained", help="override the config's pretrained weights path")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
@@ -354,8 +450,15 @@ def main():
         cfg["seeds"] = args.seeds
     if args.epochs:
         cfg["epochs"] = args.epochs
+    if args.pretrained:
+        cfg["pretrained"] = args.pretrained
+    if cfg["pretrained"] and not os.path.exists(cfg["pretrained"]):
+        sys.exit(f"Pretrained weights not found: {cfg['pretrained']} (run pretrain_ntu.py)")
     assert cfg["model_selection"] in ("val", "last", "test_f1_legacy")
+    if cfg["loss"] == "ce":
+        cfg["loss"] = "weighted_ce"   # weights come from class_weights (null = none)
     assert cfg["loss"] in ("focal", "weighted_ce")
+    assert cfg["model"] in ("stgcn", "msgcn")
 
     out_dir = os.path.join(args.out, cfg["name"])
     os.makedirs(out_dir, exist_ok=True)
@@ -364,7 +467,7 @@ def main():
     with open(os.path.join(out_dir, "env.json"), "w") as fh:
         json.dump(env_info(), fh, indent=2)
 
-    X, y, s = load_data(args.data_dir, cfg["features"])
+    X, y, s = load_data(args.data_dir, cfg["features"], cfg)
     subjects = sorted(set(s.tolist()))
     run_subjects = args.subjects or subjects
     device = torch.device(args.device)
@@ -397,14 +500,13 @@ def main():
                 tr = tr & ~va
                 Xv, yv = X[va], y[va]
             ft = time.time()
-            probs, a1, a2, best_epoch = train_fold(X[tr], y[tr], X[te], y[te], cfg,
-                                                   device, fseed, Xv, yv)
-            extra = {} if a1 is None else {"attn_block1": a1, "attn_block2": a2}
+            probs, y_pred, extra, best_epoch = train_fold(X[tr], y[tr], X[te], y[te],
+                                                          cfg, device, fseed, Xv, yv)
             extra["val_subjects"] = np.array(val_subj, dtype=str)
             np.savez_compressed(fpath, subject=subj, index=np.where(te)[0],
-                                y_true=y[te], y_pred=probs.argmax(1), probs=probs,
+                                y_true=y[te], y_pred=y_pred, probs=probs,
                                 selected_epoch=best_epoch, **extra)
-            r = fold_row(subj, y[te], probs.argmax(1))
+            r = fold_row(subj, y[te], y_pred)
             print(f"  seed {seed} | {subj}: acc={r['acc']:.3f} "
                   f"F1={r['macro_f1']:.3f} epoch={best_epoch} val={val_subj} "
                   f"({time.time() - ft:.0f}s)")
@@ -433,6 +535,10 @@ def main():
         yt = np.array([r["y_true"] for r in pred_rows])
         yp = np.array([r["y_pred"] for r in pred_rows])
         pm = pooled_metrics(yt, yp)
+        # plain argmax of the probabilities (differs from y_pred only when
+        # val_bias_tuning is on), so both can be reported from one run
+        yp_raw = np.concatenate([f["probs"].argmax(1) for f in folds])
+        yt_raw = np.concatenate([f["y_true"] for f in folds])
         write_csv(os.path.join(seed_dir, "per_class.csv"),
                   [{"class": n, **v} for n, v in pm["per_class"].items()])
         write_matrix(os.path.join(seed_dir, "confusion.csv"), pm["confusion"])
@@ -447,6 +553,8 @@ def main():
             "fold_std_macro_f1": float(np.std([r["macro_f1"] for r in fold_rows], ddof=1)),
             "pooled_acc": float(pm["acc"]),
             "pooled_macro_f1": float(pm["macro_f1"]),
+            "pooled_macro_f1_argmax": float(f1_score(yt_raw, yp_raw, labels=LABELS,
+                                                     average="macro", zero_division=0)),
             "per_class_f1": {n: float(v["f1"]) for n, v in pm["per_class"].items()},
             "per_class_precision": {n: float(v["precision"]) for n, v in pm["per_class"].items()},
             "per_class_recall": {n: float(v["recall"]) for n, v in pm["per_class"].items()},
@@ -456,7 +564,8 @@ def main():
         print("No seed has all folds finished yet; nothing to summarise.")
         return
 
-    keys = ["fold_mean_acc", "fold_mean_macro_f1", "pooled_acc", "pooled_macro_f1"]
+    keys = ["fold_mean_acc", "fold_mean_macro_f1", "pooled_acc", "pooled_macro_f1",
+            "pooled_macro_f1_argmax"]
     summary = {
         "name": cfg["name"],
         "n_seeds": len(seed_summaries),

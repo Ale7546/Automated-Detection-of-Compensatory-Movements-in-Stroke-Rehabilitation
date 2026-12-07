@@ -14,6 +14,8 @@ UI-PRMD Bi-LSTM system at the repo root.
 | `src/baselines.py` | RBF-SVM and Bi-LSTM baselines |
 | `src/feedback_engine.py` | joint-angle diagnostics + Gemini feedback (`GEMINI_API_KEY`, falls back to rules) |
 | `src/train*.py`, `src/ablation.py` | original single-run training scripts, kept as they were used for the draft |
+| `src/msgcn.py` | step-2 multi-stream ST-GCN: joint/bone/motion streams, spatial + adaptive graph, input BN, MIB/early/late fusion, class-specific attention head, GPU augmentation |
+| `pretrain_ntu.py` | NTU RGB+D pretraining for `msgcn` (same Kinect v2 skeleton) |
 | `run_loso.py` | **reproducible** LOSO runner: fixed seeds, configs, per-subject predictions, metrics |
 | `configs/*.json` | one file per variant (V1–V6) |
 | `app.py` | Streamlit demo |
@@ -68,3 +70,29 @@ as a result.
 Also: in the draft, V1–V4 (ablation) trained for 60 epochs and V5/V6 for 100. All configs here
 use 100 epochs so the ablation is like-for-like. The original `src/train*.py` and
 `src/ablation.py` are kept unchanged apart from paths, for reference.
+
+## Step 2: model improvements (`"model": "msgcn"`)
+Goal: beat the leak-free RBF-SVM (pooled macro-F1 0.530). V5 is 0.427 ± 0.023.
+The new model reads joint **positions** only (from `X_9d.npy`) and builds every stream itself,
+so TRSP and NTU go through identical code. New config keys are listed in `DEFAULTS` in
+`run_loso.py`; V1–V6 configs behave exactly as before.
+
+Screening configs (1 seed, ~2 h each on an RTX 4050). Each adds one thing to the previous:
+
+| Config | Adds |
+|---|---|
+| `s1_mstream` | 4 streams (joint, bone, joint motion, bone motion), multi-input-branch fusion, 3-partition graph + learnable adjacency, input BatchNorm, body-size scaling. Same focal loss + sampler as V5. |
+| `s2_balance_aug` | on-the-fly augmentation (rotation, scale, jitter, temporal crop; every minority window, half of Correct), a single rebalancing (sampler only, CE + label smoothing), per-class thresholds tuned on the 2 validation subjects |
+| `s3_class_attn` | class-specific joint attention head: one joint-importance map per class (saved as `class_attn` in each fold's npz) |
+| `s4_ntu_pretrained` | `s3` initialised from NTU RGB+D 60 pretraining |
+
+```bash
+python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s1_mstream.json --data-dir <processed> --out results_screen
+# NTU pretraining (~30 epochs), then fine-tune
+python trsp_stgcn/pretrain_ntu.py --pkl ntu60_3danno.pkl --config trsp_stgcn/configs/s3_class_attn.json --out ntu_pretrain
+python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_pretrained.json --pretrained ntu_pretrain/msgcn_ntu60.pt --data-dir <processed> --out results_screen
+```
+`summary.md` now also reports `pooled_macro_f1_argmax` (plain argmax, i.e. without the
+validation-tuned thresholds), so the effect of threshold tuning is visible from one run.
+Validation probabilities are saved per fold (`val_probs`, `val_y`, `bias`).
+Only configs that beat V5's seed-0 result should get the full 5-seed run (`--seeds 0 1 2 3 4`).

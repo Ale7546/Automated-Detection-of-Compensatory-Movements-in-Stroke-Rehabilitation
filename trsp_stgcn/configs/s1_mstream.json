@@ -1,0 +1,19 @@
+{
+  "name": "s1_mstream",
+  "_note": "Step-2 screen 1: multi-stream (joint, bone, joint/bone motion; MIB fusion), spatial + adaptive graph, input BN, body-size scaling. Same loss/sampler as V5 so only the architecture changes.",
+  "model": "msgcn",
+  "streams": ["joint", "bone", "joint_motion", "bone_motion"],
+  "fusion": "mib",
+  "graph": "spatial",
+  "adaptive_graph": true,
+  "head": "gap",
+  "scale_norm": true,
+  "loss": "focal",
+  "balanced_sampler": true,
+  "epochs": 100,
+  "seeds": [0],
+  "model_selection": "val",
+  "val_subjects": 2,
+  "eval_every": 5,
+  "amp": true
+}
