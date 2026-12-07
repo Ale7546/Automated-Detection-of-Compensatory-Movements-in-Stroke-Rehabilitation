@@ -157,15 +157,19 @@ class BatchAugment:
             R = sc.unsqueeze(-1) * R
         x = torch.einsum("nij,njtv->nitv", R, x)
         if self.time_crop < 1.0:
-            out = torch.empty_like(x)
-            lens = (self.time_crop + torch.rand(n) * (1 - self.time_crop)) * T
-            for i in range(n):
-                L = max(2, int(lens[i].item()))
-                st = int(torch.randint(0, T - L + 1, (1,)).item())
-                seg = x[i:i + 1, :, st:st + L]                       # (1, 3, L, V)
-                out[i] = F.interpolate(seg, size=(T, V), mode="bilinear",
-                                       align_corners=True)[0]
-            x = out
+            # random crop of length L in [time_crop*T, T], linearly resampled to T
+            # (vectorised over the batch; same as F.interpolate align_corners=True)
+            L = ((self.time_crop + torch.rand(n, device=dev) * (1 - self.time_crop)) * T
+                 ).long().clamp(2, T)
+            st = (torch.rand(n, device=dev) * (T - L + 1).float()).long()
+            t = torch.arange(T, device=dev, dtype=torch.float32)
+            src = st[:, None].float() + t[None] * (L[:, None].float() - 1) / (T - 1)
+            lo = src.floor().long().clamp(0, T - 1)
+            hi = (lo + 1).clamp(max=T - 1)
+            hi = torch.minimum(hi, (st + L - 1)[:, None])
+            w = (src - lo.float()).view(n, 1, T, 1)
+            idx = lambda i: i.view(n, 1, T, 1).expand(n, 3, T, V)
+            x = torch.gather(x, 2, idx(lo)) * (1 - w) + torch.gather(x, 2, idx(hi)) * w
         if self.jitter > 0:
             x = x + torch.randn_like(x) * self.jitter
         pos = pos.clone()
