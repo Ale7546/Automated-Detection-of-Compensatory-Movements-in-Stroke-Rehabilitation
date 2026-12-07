@@ -115,11 +115,13 @@ class BatchAugment:
     """
     Augments a batch of positions (B, 3, T, V) in place of a fixed offline copy.
     Each sample is augmented with probability p_minority (classes != 0) or
-    p_correct (class 0), so minority classes see more variety than the
-    majority class. Uses torch's global RNG (seeded per fold).
+    p_correct (class 0). Keep the two equal: if one class is augmented more
+    often, "looks augmented" becomes a label shortcut (the s2 screen picked
+    its epoch-1 checkpoint on most folds with 0.5 vs 1.0).
+    Uses torch's global RNG (seeded per fold).
     """
 
-    def __init__(self, p_correct=0.5, p_minority=1.0, rot_deg=(5.0, 15.0, 5.0),
+    def __init__(self, p_correct=0.8, p_minority=0.8, rot_deg=(5.0, 15.0, 5.0),
                  scale=0.1, jitter=0.01, time_crop=0.85):
         self.p_correct, self.p_minority = p_correct, p_minority
         self.rot = [math.radians(a) for a in rot_deg]
@@ -171,7 +173,9 @@ class BatchAugment:
             idx = lambda i: i.view(n, 1, T, 1).expand(n, 3, T, V)
             x = torch.gather(x, 2, idx(lo)) * (1 - w) + torch.gather(x, 2, idx(hi)) * w
         if self.jitter > 0:
-            x = x + torch.randn_like(x) * self.jitter
+            # one offset per (sample, axis, joint), constant over time: i.i.d.
+            # per-frame noise would show up as fake motion in the motion streams
+            x = x + torch.randn(n, C, 1, V, device=dev) * self.jitter
         pos = pos.clone()
         pos[on] = x
         return pos

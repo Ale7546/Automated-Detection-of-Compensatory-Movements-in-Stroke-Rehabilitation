@@ -14,8 +14,8 @@
   "head": "class_attn",
   "scale_norm": true,
   "online_augment": {
-    "p_correct": 0.5,
-    "p_minority": 1.0,
+    "p_correct": 0.8,
+    "p_minority": 0.8,
     "rot_deg": [
       5,
       15,
