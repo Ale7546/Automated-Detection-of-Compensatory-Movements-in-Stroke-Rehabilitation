@@ -96,3 +96,33 @@ python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_pretrained.json
 validation-tuned thresholds), so the effect of threshold tuning is visible from one run.
 Validation probabilities are saved per fold (`val_probs`, `val_y`, `bias`).
 Only configs that beat V5's seed-0 result should get the full 5-seed run (`--seeds 0 1 2 3 4`).
+
+## External validation data: KIMORE and IRDS (`prepare_external.py`)
+Both are Kinect v2 recordings with the same 25 joints in the same order as TRSP. Neither has
+compensation labels, so they are for **external validation of the model's compensation score**
+(e.g. `1 - P(Correct)`), not for training the 4-class head.
+
+| | KIMORE (Capecci et al., IEEE TNSRE 2019) | IRDS / IntelliRehabDS (Miron et al., Data 2021) |
+|---|---|---|
+| Subjects | 44 healthy (12 expert, 32 non-expert) + 34 patients (10 stroke, 16 Parkinson, 8 back pain) | 14 healthy + 15 patients (5 stroke, 5 spinal cord injury, 5 other) |
+| Exercises | 5 (lift arms, lateral trunk tilt, trunk rotation, pelvis rotation, squat) | 9 upper-limb gestures (elbow/shoulder flexion, shoulder abduction, forward elevation, side tap) |
+| Labels | clinical scores per subject and exercise: TS 0-50, PO 0-35, CF 0-15; group | correct / incorrect per repetition (2 physiotherapists, 88% agreement) |
+| Stroke subset | yes (`group == "Stroke"`) | **no**: the paper doesn't say which 5 patients had a stroke |
+| Use in the paper | Spearman rho of compensation score vs TS/PO/CF; patient vs healthy AUC; stroke-only subset. Es2 (lateral tilt) and Es3 (trunk rotation) are the closest to TrunkLean / TrunkRotation | AUC of compensation score for incorrect vs correct repetitions, patients (2xx) vs healthy |
+| Access | free, SharePoint folder linked from https://vrai.dii.univpm.it/node/204704 (RGB video only on request) | CC BY 4.0, https://zenodo.org/records/4610859 → `SkeletonData.zip` (199 MB) |
+
+TRSP's coordinates are not raw Kinect metres: every TRSP frame is scaled so that the shoulder
+width is exactly 1 (+X = left→right shoulder, +Y up). The loaders apply the same per-frame
+scaling, then the same 64-frame / stride-16 windows and 9-D features as `preprocess_9d.py`.
+Recordings shorter than 64 frames (common for single IRDS repetitions) are edge-padded
+(`--short skip` drops them instead). All-zero (untracked) frames are dropped.
+
+```bash
+python trsp_stgcn/prepare_external.py irds   --root <IRDS folder>   --inspect   # format check
+python trsp_stgcn/prepare_external.py irds   --root <IRDS folder>   --out data/external/irds
+python trsp_stgcn/prepare_external.py kimore --root <KIMORE folder> --out data/external/kimore
+python -m pytest trsp_stgcn/tests/test_external_datasets.py
+```
+Output per dataset: `X_9d.npy` (N, 64, 25, 9), `subjects.npy`, `windows.csv` and
+`recordings.csv` (labels / scores per window and per recording), `skipped.csv`.
+IRDS subject 217 (stopped mid-recording) and label-3 files are left out, as in the IRDS paper.
