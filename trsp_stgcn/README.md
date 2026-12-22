@@ -88,9 +88,10 @@ Screening configs (1 seed, ~2 h each on an RTX 4050). Each adds one thing to the
 
 ```bash
 python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s1_mstream.json --data-dir <processed> --out results_screen
-# NTU pretraining (~30 epochs), then fine-tune
-python trsp_stgcn/pretrain_ntu.py --pkl ntu60_3danno.pkl --config trsp_stgcn/configs/s3_class_attn.json --out ntu_pretrain
-python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_pretrained.json --pretrained ntu_pretrain/msgcn_ntu60.pt --data-dir <processed> --out results_screen
+# NTU pretraining: official ROSE Lab .skeleton files -> pickle (once), ~30 epochs, then fine-tune
+python trsp_stgcn/ntu_skeletons_to_pkl.py --skeleton-dir <nturgb+d_skeletons folder> --out ntu60_skeletons.pkl
+python trsp_stgcn/pretrain_ntu.py --pkl ntu60_skeletons.pkl --config trsp_stgcn/configs/s1_mstream.json --out ntu_pretrain
+python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_s1.json --pretrained ntu_pretrain/msgcn_ntu60.pt --data-dir <processed> --out results_screen
 ```
 `summary.md` now also reports `pooled_macro_f1_argmax` (plain argmax, i.e. without the
 validation-tuned thresholds), so the effect of threshold tuning is visible from one run.
