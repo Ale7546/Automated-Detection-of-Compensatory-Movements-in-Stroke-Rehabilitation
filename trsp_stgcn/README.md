@@ -88,9 +88,10 @@ Screening configs (1 seed, ~2 h each on an RTX 4050). Each adds one thing to the
 
 ```bash
 python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s1_mstream.json --data-dir <processed> --out results_screen
-# NTU pretraining (~30 epochs), then fine-tune
-python trsp_stgcn/pretrain_ntu.py --pkl ntu60_3danno.pkl --config trsp_stgcn/configs/s3_class_attn.json --out ntu_pretrain
-python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_pretrained.json --pretrained ntu_pretrain/msgcn_ntu60.pt --data-dir <processed> --out results_screen
+# NTU pretraining: official ROSE Lab .skeleton files -> pickle (once), ~30 epochs, then fine-tune
+python trsp_stgcn/ntu_skeletons_to_pkl.py --skeleton-dir <nturgb+d_skeletons folder> --out ntu60_skeletons.pkl
+python trsp_stgcn/pretrain_ntu.py --pkl ntu60_skeletons.pkl --config trsp_stgcn/configs/s1_mstream.json --out ntu_pretrain
+python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_s1.json --pretrained ntu_pretrain/msgcn_ntu60.pt --data-dir <processed> --out results_screen
 ```
 `summary.md` now also reports `pooled_macro_f1_argmax` (plain argmax, i.e. without the
 validation-tuned thresholds), so the effect of threshold tuning is visible from one run.
@@ -149,3 +150,40 @@ row counts (75-77), so scores look misaligned. Use the original KIMORE folders.
 - Not in the data: B_ID8 Es4, E_ID8 Es2, NE_ID11 Es5, NE_ID24 Es2, S_ID5 Es3. E_ID17's ClinicalAssessment sheet is empty, so its scores are NaN.
 - Body proportions: SpineBase→SpineShoulder is 1.67 shoulder widths in KIMORE (IRDS 1.43, TRSP 1.16).
 - Terms (authors' email): non-commercial academic research only, no redistribution of the original data, cite Capecci et al. 2019.
+
+## Final model and external test (`train_final.py`, `eval_external.py`)
+`run_loso.py` saves predictions only, so the external test needs its own model:
+
+1. `train_final.py` trains on **all 19 TRSP subjects**, one model per seed (0-4), and saves the
+   weights. The number of epochs is fixed to the median epoch the LOSO folds selected, read from
+   the finished LOSO run's `summary.json` (it refuses a summary with fewer than 5 seeds).
+2. `eval_external.py` averages the 5 models' probabilities, scores every KIMORE and IRDS recording
+   with `1 - P(Correct)`, and tests the score against the clinical labels. Nothing is tuned.
+
+```bash
+python trsp_stgcn/train_final.py --config trsp_stgcn/configs/s4_ntu_s1.json --pretrained ntu_pretrain/msgcn_ntu60.pt \
+    --data-dir <processed> --loso-summary results_screen/s4_ntu_s1/summary.json --out final_model
+python trsp_stgcn/eval_external.py --model-dir final_model/s4_ntu_s1 \
+    --kimore data/external/kimore --irds data/external/irds --out external_results
+```
+On the laptop, `run_final_external.ps1` does all of it, including `prepare_external.py`.
+
+**Primary tests, fixed on 2026-12-22 before the final model existed** (Holm-corrected; reasons in
+`src/external_stats.py`):
+
+| | Test | Supports the model if |
+|---|---|---|
+| K1 | KIMORE Es1 (lifting the arms): Spearman rho of score vs clinical TS, all subjects | rho < 0 |
+| K2 | KIMORE Es1: AUC stroke vs healthy | AUC > 0.5 |
+| I1 | IRDS patients: AUC incorrect vs correct repetitions, within the same patient and gesture | AUC > 0.5 |
+
+Only Es1 is primary because the trunk should stay still in it, as in TRSP's reaching. In Es2-Es5
+the trunk or pelvis movement *is* the exercise, so good performance can look like a compensation.
+Those exercises, PO/CF, patients-only and stroke-only results are secondary. Es2 and Es3 also show
+whether P(TrunkLean) and P(TrunkRotation) rise when the exercise asks for that movement.
+IRDS compares within patient and gesture because patients differ widely in how many repetitions
+were judged incorrect, so a pooled AUC would partly measure who the patient is.
+
+`summary.md` also lists each test for movement speed alone (is the model better than "moves
+slowly"?), the range over single seeds, and the predicted class shares (did the model collapse to
+one class?). The per-person CSVs are derived from KIMORE: don't commit them.
