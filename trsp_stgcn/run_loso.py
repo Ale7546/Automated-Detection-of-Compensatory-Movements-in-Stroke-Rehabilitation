@@ -254,7 +254,17 @@ def tune_bias(probs, y, grid=np.arange(-3.0, 3.01, 0.1), passes=3):
     return b, best
 
 
-def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None):
+def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None,
+               stop_epoch=None, on_trained=None):
+    """
+    stop_epoch: end training after this many epochs while keeping the learning-rate
+        schedule of cfg["epochs"], as a LOSO fold that selected that epoch had.
+        Only valid with model_selection="last" (train_final.py uses it).
+    on_trained: called with the final model before the test prediction (to save it).
+    """
+    if stop_epoch is not None and cfg["model_selection"] != "last":
+        raise ValueError('stop_epoch needs model_selection="last"')
+    n_epochs = stop_epoch or cfg["epochs"]
     set_seed(seed)
     if cfg["augment"]:
         X_tr, y_tr = augment_minority_classes(X_tr, y_tr, minority_classes=(1, 2, 3),
@@ -295,8 +305,8 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
         sel_loader, sel_y = val_loader, y_val
     elif sel == "test_f1_legacy":
         sel_loader, sel_y = test_loader, y_te
-    best_f1, best_state, best_epoch = -1.0, None, cfg["epochs"]
-    for epoch in range(cfg["epochs"]):
+    best_f1, best_state, best_epoch = -1.0, None, n_epochs
+    for epoch in range(n_epochs):
         model.train()
         for X_b, y_b in train_loader:
             X_b, y_b = X_b.to(device), y_b.to(device)
@@ -323,6 +333,8 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
                 best_state = {k: v.clone() for k, v in model.state_dict().items()}
     if sel != "last" and best_state is not None:
         model.load_state_dict(best_state)
+    if on_trained is not None:
+        on_trained(model)
 
     probs, maps = predict(model, test_loader, device, with_maps)
     extra = dict(maps)
