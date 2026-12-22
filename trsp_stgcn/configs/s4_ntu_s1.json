@@ -1,0 +1,28 @@
+{
+  "name": "s4_ntu_s1",
+  "_note": "Step-2 screen 4: s1 (best 5-seed model) initialised from NTU RGB+D 60 pretraining. Pretrain with: pretrain_ntu.py --config trsp_stgcn/configs/s1_mstream.json. Backbone at 0.1x lr.",
+  "model": "msgcn",
+  "streams": [
+    "joint",
+    "bone",
+    "joint_motion",
+    "bone_motion"
+  ],
+  "fusion": "mib",
+  "graph": "spatial",
+  "adaptive_graph": true,
+  "head": "gap",
+  "scale_norm": true,
+  "loss": "focal",
+  "balanced_sampler": true,
+  "epochs": 100,
+  "seeds": [
+    0
+  ],
+  "model_selection": "val",
+  "val_subjects": 2,
+  "eval_every": 5,
+  "amp": true,
+  "pretrained": "ntu_pretrain/msgcn_ntu60.pt",
+  "backbone_lr_mult": 0.1
+}
