@@ -16,7 +16,7 @@ right when they face the sensor, +Y up). `to_trsp_scale` divides each frame by
 its shoulder width, which is all that is needed to match TRSP.
 
 Labels
-  KIMORE: clinical scores per subject and exercise (TS 0-50, PO 0-35, CF 0-15),
+  KIMORE: clinical scores per subject and exercise (TS 0-50, PO 0-15, CF 0-35),
           group (CG-Expert, CG-NotExpert, GPP-Stroke, GPP-Parkinson,
           GPP-BackPain). No compensation labels and no frame labels.
   IRDS:   one correct (1) / incorrect (2) label per repetition file, from
@@ -225,9 +225,26 @@ def _kimore_path_info(path, root):
 
 
 def read_kimore_joints(path):
-    """KIMORE Raw/JointPosition*.csv: one row per frame, 25 joints x (x,y,z,state)."""
-    df = pd.read_csv(path, header=None).dropna(axis=1, how="all")
-    rows = [r for r in df.values.tolist() if np.isfinite(r).all()]
+    """
+    KIMORE Raw/JointPosition*.csv: one row per frame, 25 joints x (x,y,z,state),
+    with a trailing comma and blank lines at the start. A few rows hold two
+    tracked bodies (200 values); the body whose SpineBase is nearest the
+    previous frame's is kept (the first body on the first frame).
+    """
+    rows, prev = [], None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            vals = _FLOAT.findall(line)
+            if not vals or len(vals) % 100:
+                continue
+            bodies = np.asarray(vals, dtype=np.float64).reshape(-1, 100)
+            if len(bodies) > 1 and prev is not None:
+                d = np.linalg.norm(bodies[:, :3] - prev, axis=1)
+                body = bodies[int(np.argmin(d))]
+            else:
+                body = bodies[0]
+            prev = body[:3]
+            rows.append(body.tolist())
     return parse_joint_rows(rows, path)
 
 
@@ -256,10 +273,23 @@ def load_kimore(root, short="pad"):
     joint_files = sorted(glob.glob(os.path.join(root, "**", "JointPosition*.csv"),
                                    recursive=True))
     score_cache, recs, skipped = {}, [], []
+    takes = {}
     for f in joint_files:
         group, subj, ex = _kimore_path_info(f, root)
         if subj is None or ex is None:
             skipped.append((f, "cannot read subject/exercise from path"))
+            continue
+        if ex not in KIMORE_EXERCISES:
+            skipped.append((f, f"exercise Es{ex} is not one of the 5 protocol exercises"))
+            continue
+        base = re.sub(r"\(\d+\)(?=\.csv$)", "", f)
+        if base != f and os.path.exists(base):
+            skipped.append((f, "copy of " + os.path.basename(base)))
+            continue
+        takes.setdefault((subj, ex), []).append(f)
+    for f in joint_files:
+        group, subj, ex = _kimore_path_info(f, root)
+        if f not in takes.get((subj, ex), []):
             continue
         if subj not in score_cache:
             # exact ID match: S_ID1 must not pick up S_ID10's file
@@ -273,12 +303,15 @@ def load_kimore(root, short="pad"):
             "group": group or "unknown",
             "patient": int(group in ("Stroke", "Parkinson", "BackPain")),
             "exercise": ex, "exercise_name": KIMORE_EXERCISES.get(ex, "unknown"),
+            # some subject/exercise pairs were recorded more than once; all takes
+            # are kept, numbered in time order (file names carry the time)
+            "take": takes[(subj, ex)].index(f), "n_takes": len(takes[(subj, ex)]),
             "TS": sc.get("TS", np.nan), "PO": sc.get("PO", np.nan),
             "CF": sc.get("CF", np.nan), "file": os.path.relpath(f, root),
         }
         try:
             recs.append((read_kimore_joints(f), meta))
-        except (ValueError, pd.errors.ParserError) as e:
+        except ValueError as e:
             skipped.append((f, str(e)))
     if not recs:
         raise RuntimeError(f"no KIMORE JointPosition*.csv files found under {root}")

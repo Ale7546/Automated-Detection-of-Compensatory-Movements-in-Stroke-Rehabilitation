@@ -135,6 +135,9 @@ def kimore_root(tmp_path):
             raw = root / grp / sub / f"Es{ex}" / "Raw"
             raw.mkdir(parents=True)
             write_kimore(raw / "JointPosition071016 112233.csv", skeleton(100, seed=ex))
+            if sub == "S_ID1" and ex == 3:     # duplicate copy and a second take
+                write_kimore(raw / "JointPosition071016 112233(1).csv", skeleton(100, seed=ex))
+                write_kimore(raw / "JointPosition071016 113000.csv", skeleton(80, seed=9))
             lab = root / grp / sub / f"Es{ex}" / "Label"
             lab.mkdir(parents=True)
             cols = {}
@@ -144,19 +147,42 @@ def kimore_root(tmp_path):
                 cols[f"clinical CF Ex#{k}"] = [ts / 4]
             pd.DataFrame({"Subject ID": [sub], **cols}).to_excel(
                 lab / f"ClinicalAssessment_{sub}.xlsx", index=False)
+    es6 = root / "CG/Expert/E_ID1/Es6"          # not a protocol exercise
+    es6.mkdir(parents=True)
+    write_kimore(es6 / "JointPosition071016 120000.csv", skeleton(100))
     return root
+
+
+def test_two_bodies_keep_the_tracked_subject(tmp_path):
+    a, b = skeleton(5, seed=1), skeleton(5, seed=2) + np.array([1.5, 0, 0.5])
+    lines = []
+    for t in range(5):
+        def flat(fr):
+            return ",".join(f"{v:.6f}" for j in fr for v in (*j, 2))
+        lines.append(flat(a[t]) + "," + (flat(b[t]) + "," if t == 2 else ""))
+    p = tmp_path / "JointPosition.csv"
+    p.write_text("\n\n" + "\n".join(lines) + "\n")
+    seq = ed.read_kimore_joints(str(p))
+    assert seq.shape == (5, 25, 3) and np.allclose(seq, a, atol=1e-5)
+    lines[2] = flat(b[2]) + "," + flat(a[2]) + ","          # other body first
+    p.write_text("\n".join(lines) + "\n")
+    assert np.allclose(ed.read_kimore_joints(str(p)), a, atol=1e-5)
 
 
 def test_load_kimore(kimore_root):
     X, wm, rm, skipped = ed.load_kimore(str(kimore_root))
-    assert not skipped and X.shape[1:] == (64, 25, 9) and not np.isnan(X).any()
-    assert len(rm) == 6
-    r = rm.set_index(["subject_id", "exercise"])
-    assert r.loc[("S_ID1", 3), "TS"] == 33.0          # not S_ID10's 23.0
+    assert X.shape[1:] == (64, 25, 9) and not np.isnan(X).any()
+    reasons = sorted(r for _, r in skipped)
+    assert len(reasons) == 2 and reasons[0].startswith("copy of") and "Es6" in reasons[1]
+    assert len(rm) == 7
+    s13 = rm[(rm.subject_id == "S_ID1") & (rm.exercise == 3)]
+    assert list(s13["take"]) == [0, 1] and set(s13["n_takes"]) == {2}
+    assert (s13["TS"] == 33.0).all()                  # not S_ID10's 23.0
+    r = rm[rm["take"] == 0].set_index(["subject_id", "exercise"])
     assert r.loc[("S_ID10", 3), "TS"] == 23.0
     assert r.loc[("E_ID1", 1), "group"] == "Expert" and r.loc[("E_ID1", 1), "patient"] == 0
     assert r.loc[("S_ID1", 1), "patient"] == 1
-    assert (rm["frames_used"] == 100).all()           # zero frames dropped
+    assert (rm[rm["take"] == 0]["frames_used"] == 100).all()   # zero frames dropped
     assert r.loc[("S_ID1", 3), "exercise_name"] == "TrunkRotation"
 
 

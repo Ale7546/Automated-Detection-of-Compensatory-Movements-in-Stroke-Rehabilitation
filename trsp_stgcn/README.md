@@ -106,7 +106,7 @@ compensation labels, so they are for **external validation of the model's compen
 |---|---|---|
 | Subjects | 44 healthy (12 expert, 32 non-expert) + 34 patients (10 stroke, 16 Parkinson, 8 back pain) | 14 healthy + 15 patients (5 stroke, 5 spinal cord injury, 5 other) |
 | Exercises | 5 (lift arms, lateral trunk tilt, trunk rotation, pelvis rotation, squat) | 9 upper-limb gestures (elbow/shoulder flexion, shoulder abduction, forward elevation, side tap) |
-| Labels | clinical scores per subject and exercise: TS 0-50, PO 0-35, CF 0-15; group | correct / incorrect per repetition (2 physiotherapists, 88% agreement) |
+| Labels | clinical scores per subject and exercise: TS 0-50, PO 0-15, CF 0-35 (TS is not PO+CF); group | correct / incorrect per repetition (2 physiotherapists, 88% agreement) |
 | Stroke subset | yes (`group == "Stroke"`) | **no**: the paper doesn't say which 5 patients had a stroke |
 | Use in the paper | Spearman rho of compensation score vs TS/PO/CF; patient vs healthy AUC; stroke-only subset. Es2 (lateral tilt) and Es3 (trunk rotation) are the closest to TrunkLean / TrunkRotation | AUC of compensation score for incorrect vs correct repetitions, patients (2xx) vs healthy |
 | Access | free, SharePoint folder linked from https://vrai.dii.univpm.it/node/204704 (RGB video only on request) | CC BY 4.0, https://zenodo.org/records/4610859 → `SkeletonData.zip` (199 MB) |
@@ -139,3 +139,13 @@ when reading external results (msgcn's spine-length scaling doesn't remove it).
 pickle of 5 DataFrames (one per exercise) with joint arrays and a 0-1 normalised `cTS` only, no
 subject IDs or groups (so no stroke subset), and the same `cTS` list on exercises with different
 row counts (75-77), so scores look misaligned. Use the original KIMORE folders.
+
+**Checked on the original KIMORE (authors' Google Drive copy, 2026-12-22):** 78 subjects
+(CG: 17 Expert + 27 NotExpert; GPP: 10 Stroke, 16 Parkinson, 8 BackPain), 396 recordings,
+17,048 windows, 0 NaN, none shorter than 64 frames. What the loader handles:
+- 4 `(1).csv` files are byte copies of another take and are skipped; 2 stray `Es6` folders (NE_ID1, NE_ID2) are skipped.
+- 9 subject/exercise pairs were recorded more than once (NE_ID27 Es2 four times): all takes are kept, with `take` / `n_takes` columns. Use `take == 0` or average per pair.
+- A few rows hold two tracked bodies (200 values): the body nearest the previous frame's SpineBase is kept.
+- Not in the data: B_ID8 Es4, E_ID8 Es2, NE_ID11 Es5, NE_ID24 Es2, S_ID5 Es3. E_ID17's ClinicalAssessment sheet is empty, so its scores are NaN.
+- Body proportions: SpineBase→SpineShoulder is 1.67 shoulder widths in KIMORE (IRDS 1.43, TRSP 1.16).
+- Terms (authors' email): non-commercial academic research only, no redistribution of the original data, cite Capecci et al. 2019.
