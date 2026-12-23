@@ -1,0 +1,30 @@
+{
+  "name": "s5_select",
+  "_note": "Step-2 item 2: s4 with steadier checkpoint selection: 4 validation subjects (2 H + 2 P), trailing mean of 3 val evaluations, no checkpoint before epoch 20.",
+  "model": "msgcn",
+  "streams": [
+    "joint",
+    "bone",
+    "joint_motion",
+    "bone_motion"
+  ],
+  "fusion": "mib",
+  "graph": "spatial",
+  "adaptive_graph": true,
+  "head": "gap",
+  "scale_norm": true,
+  "loss": "focal",
+  "balanced_sampler": true,
+  "epochs": 100,
+  "seeds": [
+    0
+  ],
+  "model_selection": "val",
+  "val_subjects": 4,
+  "eval_every": 5,
+  "amp": true,
+  "pretrained": "ntu_pretrain/msgcn_ntu60.pt",
+  "backbone_lr_mult": 0.1,
+  "select_smooth": 3,
+  "min_select_epoch": 20
+}

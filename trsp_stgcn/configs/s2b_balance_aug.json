@@ -1,0 +1,41 @@
+{
+  "name": "s2b_balance_aug",
+  "_note": "Step-2 screen 2b: s2 with the augmentation shortcut removed (same augmentation probability for every class, time-constant jitter).",
+  "model": "msgcn",
+  "streams": [
+    "joint",
+    "bone",
+    "joint_motion",
+    "bone_motion"
+  ],
+  "fusion": "mib",
+  "graph": "spatial",
+  "adaptive_graph": true,
+  "head": "gap",
+  "scale_norm": true,
+  "online_augment": {
+    "p_correct": 0.8,
+    "p_minority": 0.8,
+    "rot_deg": [
+      5,
+      15,
+      5
+    ],
+    "scale": 0.1,
+    "jitter": 0.01,
+    "time_crop": 0.85
+  },
+  "loss": "ce",
+  "class_weights": null,
+  "label_smoothing": 0.1,
+  "balanced_sampler": true,
+  "val_bias_tuning": true,
+  "epochs": 100,
+  "seeds": [
+    0
+  ],
+  "model_selection": "val",
+  "val_subjects": 2,
+  "eval_every": 5,
+  "amp": true
+}
