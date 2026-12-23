@@ -97,3 +97,13 @@ python trsp_stgcn/run_loso.py --config trsp_stgcn/configs/s4_ntu_s1.json --pretr
 validation-tuned thresholds), so the effect of threshold tuning is visible from one run.
 Validation probabilities are saved per fold (`val_probs`, `val_y`, `bias`).
 Only configs that beat V5's seed-0 result should get the full 5-seed run (`--seeds 0 1 2 3 4`).
+
+### Significance tests
+
+`significance.py` compares LOSO runs with the RBF-SVM (6d) by test subject: a Wilcoxon
+signed-rank test on per-subject macro-F1 (all / healthy / patients) and a subject-level
+paired bootstrap of the pooled macro-F1 difference, both Holm-corrected. CPU only.
+
+    python trsp_stgcn/significance.py --data-dir ws/data/processed \
+        --run s4=results_screen/s4_ntu_s1 --run s1=results_screen/s1_mstream \
+        --out results_significance
