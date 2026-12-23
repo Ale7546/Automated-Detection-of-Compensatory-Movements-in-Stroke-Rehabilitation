@@ -107,3 +107,9 @@ paired bootstrap of the pooled macro-F1 difference, both Holm-corrected. CPU onl
     python trsp_stgcn/significance.py --data-dir ws/data/processed \
         --run s4=results_screen/s4_ntu_s1 --run s1=results_screen/s1_mstream \
         --out results_significance
+
+`ensemble_seeds.py` averages the saved class probabilities of all seeds of a run
+(equal weights, nothing tuned on test subjects) and writes a run dir that
+`significance.py` can test:
+
+    python trsp_stgcn/ensemble_seeds.py --run results_screen/s4_ntu_s1 --out results_screen/s4_ntu_s1_ens5
