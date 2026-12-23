@@ -89,6 +89,8 @@ DEFAULTS = {
     "model_selection": "val",
     "val_subjects": 2,           # one healthy (H*) + one patient (P*) when possible
     "eval_every": 5,
+    "select_smooth": 1,          # pick by the trailing mean of the last k val evaluations
+    "min_select_epoch": 0,       # never select a checkpoint from before this epoch
     "seeds": [0, 1, 2, 3, 4],
     # ── Step-2 model options (only used when "model" is "msgcn") ──────────
     # "stgcn" = original single-stream ST-GCN on the 6d/9d feature files (V1-V6).
@@ -296,6 +298,7 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
     elif sel == "test_f1_legacy":
         sel_loader, sel_y = test_loader, y_te
     best_f1, best_state, best_epoch = -1.0, None, cfg["epochs"]
+    val_hist = []
     for epoch in range(cfg["epochs"]):
         model.train()
         for X_b, y_b in train_loader:
@@ -318,7 +321,9 @@ def train_fold(X_tr, y_tr, X_te, y_te, cfg, device, seed, X_val=None, y_val=None
             p, _ = predict(model, sel_loader, device, False)
             f1 = f1_score(sel_y, p.argmax(1), labels=LABELS, average="macro",
                           zero_division=0)
-            if f1 > best_f1:
+            val_hist.append(f1)
+            f1 = float(np.mean(val_hist[-cfg["select_smooth"]:]))
+            if epoch + 1 >= cfg["min_select_epoch"] and f1 > best_f1:
                 best_f1, best_epoch = f1, epoch + 1
                 best_state = {k: v.clone() for k, v in model.state_dict().items()}
     if sel != "last" and best_state is not None:
